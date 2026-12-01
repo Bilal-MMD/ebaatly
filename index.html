@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ابعتلي · النسخة التجريبية</title>
+<title>ابعتلي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{--or:#C2410C;--or-d:#9A3412;--ink:#16211C;--bg:#F5F4EF;--card:#FFFFFF;--line:#E4E1D8;--mute:#5B635E;--green:#166534;--green-l:#DCFCE7;--peach:#FFF4EC}
@@ -114,7 +114,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
   }
   const ROLE_COLL = { customer: "customers", shop: "shops", courier: "couriers" };
   const TERMS_HTML = `
-    <p class="mute" style="font-size:13px">آخر تحديث: نوفمبر ٢٠٢٦ · مسودة للنسخة التجريبية، هتتراجع قانونياً قبل الإطلاق</p>
+    <p class="mute" style="font-size:13px">آخر تحديث: ديسمبر ٢٠٢٦</p>
     <h3>مين إحنا</h3>
     <p>ابعتلي تطبيق بتشغّله شركة Rising (منشأة فردية)، بيوصّل العميل بالمحلات والمندوبين اللي حواليه. ابعتلي مش بيبيع حاجة بنفسه: المحل هو اللي بيبيع، وبيحدد أسعاره، ومسؤول عن جودة اللي بيبيعه.</p>
     <h3>العميل</h3>
@@ -288,7 +288,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
     catch (e) {
       const code = e && e.code;
       S.error = code === "invalid_argument" ? "مش قادر أحفظ. اتأكد إن النت شغال وجرّب تاني." :
-        code === "quota_exceeded" ? "المساحة خلصت في قاعدة البيانات التجريبية." :
+        code === "quota_exceeded" ? "المساحة خلصت في قاعدة البيانات." :
         "حصلت مشكلة في الحفظ، جرّب تاني.";
     }
     S.busy = false; render();
@@ -531,7 +531,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
   function vRole() {
     return header() + `<main>
       <h1>أهلاً في ابعتلي</h1>
-      <p class="mute">دي النسخة التجريبية. اختار الجهاز ده هيشتغل إزاي، وتقدر تغيّر بعدين.</p>
+      <p class="mute">اختار هتستخدم التطبيق إزاي، وتقدر تغيّر بعدين.</p>
       <button class="role" data-act="role" data-v="customer"><b>أنا عميل</b><span class="mute">بكتب طلبي، والمحلات اللي حواليا تبعتلي أسعارها</span></button>
       <button class="role" data-act="role" data-v="shop"><b>أنا محل</b><span class="mute">بستقبل الأوردرات، وأسعّرها، وأبعتها للعميل</span></button>
       ${S.isOwner ? `<button class="role" data-act="role" data-v="admin" style="border-color:var(--ink)"><b>لوحة التحكم</b><span class="mute">ليك انت بس كصاحب التطبيق: المحلات والعملاء والمندوبين والشحن والشكاوى</span></button>` : ""}
@@ -1667,7 +1667,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
     });
     if (expired) render();
     const n = S.role === "shop" ? S.shopOrders.filter((o) => isLive(o) && !S.shopResponses[o.id]).length : 0;
-    document.title = (n ? "(" + toArabicDigits(n) + ") " : "") + "ابعتلي · النسخة التجريبية";
+    document.title = (n ? "(" + toArabicDigits(n) + ") " : "") + "ابعتلي";
   }, 1000);
 
   // ---------- boot ----------
