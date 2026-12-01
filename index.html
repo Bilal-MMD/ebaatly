@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#C2410C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ابعتلي · النسخة التجريبية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--or:#C2410C;--or-d:#9A3412;--ink:#16211C;--bg:#F5F4EF;--card:#FFFFFF;--line:#E4E1D8;--mute:#5B635E;--green:#166534;--green-l:#DCFCE7;--peach:#FFF4EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;font-size:16px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.app.wide{max-width:1100px}
+header.bar{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-family:'Cairo',Tahoma,sans-serif;font-weight:800;font-size:22px;color:var(--or);flex:1}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+main{flex:1;padding:18px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:'Cairo',Tahoma,sans-serif;margin:0}
+h1{font-size:26px;font-weight:800;line-height:1.3}
+h2{font-size:20px;font-weight:700}
+p{margin:0;line-height:1.7}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.btn{height:52px;border:0;border-radius:16px;background:var(--or);color:#fff;font-family:'Cairo',Tahoma,sans-serif;font-size:17px;font-weight:700;cursor:pointer;padding:0 18px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{height:40px;font-size:14px;border-radius:12px}
+.link{background:none;border:0;color:var(--or);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px 0}
+label{font-size:13px;font-weight:600;color:var(--mute)}
+.field{display:flex;flex-direction:column;gap:5px}
+input,select,textarea{height:48px;border-radius:12px;border:1px solid #CFCAC0;background:#fff;padding:0 14px;font-family:inherit;font-size:16px;color:var(--ink);width:100%}
+textarea{height:auto;min-height:80px;padding:12px 14px;line-height:1.6;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offset:0;border-color:var(--or)}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.role{display:flex;flex-direction:column;gap:6px;text-align:right;padding:20px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+.role b{font-family:'Cairo',Tahoma,sans-serif;font-size:22px}
+.err{color:#B91C1C;font-size:13px;font-weight:600}
+.ok{background:var(--green-l);color:#14532D;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600}
+.note{background:var(--peach);border:1px solid #FBD5BB;border-radius:14px;padding:12px 14px;font-size:14px;color:#7C2D12;line-height:1.7}
+.item{display:flex;align-items:center;gap:10px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);cursor:pointer;text-align:right;font-family:inherit;color:var(--ink);width:100%}
+.item .t{flex:1;display:flex;flex-direction:column;gap:2px}
+.item b{font-size:16px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.center{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cat{height:72px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--ink)}
+.hero{background:var(--or);color:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.hero h2{color:#fff;font-size:21px;line-height:1.4}
+.hero .soon{background:rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:14px}
+.sep{height:1px;background:var(--line)}
+.shopgrid{display:flex;flex-direction:column;gap:14px}
+.shopgrid .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:900px){.shopgrid{display:grid;grid-template-columns:380px 1fr;align-items:start}.shopgrid .col:last-child{position:sticky;top:80px}}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="center"><p class="mute">جاري التحميل…</p></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  // ===== Firebase: الداتا الحقيقية =====
+  const FIREBASE_CONFIG = {apiKey:"AIzaSyB5_SC2DwaWh0PjyjlevVWTkVxyDzbH4GE",authDomain:"ebaatly-d9c2d.firebaseapp.com",projectId:"ebaatly-d9c2d",storageBucket:"ebaatly-d9c2d.firebasestorage.app",messagingSenderId:"214014813212",appId:"1:214014813212:web:7976491919e58c78fbabd9"};
+  const ADMIN_PIN = "7391";
+  (function () {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("admin") === ADMIN_PIN) { localStorage.setItem("ebaatly_admin", "1"); history.replaceState(null, "", location.pathname); }
+      if (q.get("admin") === "off") localStorage.removeItem("ebaatly_admin");
+    } catch (e) {}
+    firebase.initializeApp(FIREBASE_CONFIG);
+    const fdb = firebase.firestore();
+    fdb.settings({ ignoreUndefinedProperties: true, merge: true });
+    window.claude = {
+      use: async (name) => name === "db" ? fdb : { isOwner: () => { try { return localStorage.getItem("ebaatly_admin") === "1"; } catch (e) { return false; } } }
+    };
+  })();
+</script>
+<script>
+(function () {
+  "use strict";
+  const CATS = ["ماركت", "عطارة", "خضار وفاكهة", "لحوم وفراخ", "منظفات", "مخبز"];
+  const LABELS = ["البيت", "الشغل", "عنوان تاني"];
+  const GIFT_CREDIT = 100;
+  const app = document.getElementById("app");
+
+  // ---------- helpers ----------
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const toLatin = (s) => String(s || "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  const ar = (n) => Number(n).toLocaleString("ar-EG");
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const validPhone = (p) => /^01[0125]\d{8}$/.test(toLatin(p).replace(/\s+/g, ""));
+  const cleanPhone = (p) => toLatin(p).replace(/\s+/g, "");
+  async function hashPass(pw, salt) {
+    const data = new TextEncoder().encode(salt + ":" + pw);
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function makePass(pw) { const salt = newId(); return { passSalt: salt, passHash: await hashPass(pw, salt) }; }
+  const passError = (pw) => (!pw || pw.length < 4) ? "الباسوورد لازم يبقى ٤ حروف أو أرقام على الأقل" : "";
+  async function findByPhone(coll, phone) {
+    const snap = await S.db.collection(coll).where("phone", "==", phone).get();
+    return snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+  }
+  const ROLE_COLL = { customer: "customers", shop: "shops", courier: "couriers" };
+  const TERMS_HTML = `
+    <p class="mute" style="font-size:13px">آخر تحديث: نوفمبر ٢٠٢٦ · مسودة للنسخة التجريبية، هتتراجع قانونياً قبل الإطلاق</p>
+    <h3>مين إحنا</h3>
+    <p>ابعتلي تطبيق بتشغّله شركة Rising (منشأة فردية)، بيوصّل العميل بالمحلات والمندوبين اللي حواليه. ابعتلي مش بيبيع حاجة بنفسه: المحل هو اللي بيبيع، وبيحدد أسعاره، ومسؤول عن جودة اللي بيبيعه.</p>
+    <h3>العميل</h3>
+    <p>بتكتب طلبك، والمحلات بتبعتلك أسعارها، وانت بتختار. السعر اللي وافقت عليه هو اللي هتدفعه، ومعاه رسوم خدمة ابعتلي ٢ جنيه ومصاريف التوصيل اللي المحل كتبها. الدفع بيبقى للمحل أو للمندوب مباشرة، كاش أو إنستاباي.</p>
+    <h3>المحل</h3>
+    <p>بتلتزم بالسعر اللي بعته. لو حاجة مش موجودة، علّم عليها "مش موجود" قبل ما تبعت. رسوم ابعتلي ٤ جنيه على كل أوردر العميل بيوافق عليه، بتتخصم من رصيدك المقدّم: ٢ جنيه منك، و٢ جنيه بتحصّلهم من العميل مع تمن الأوردر.</p>
+    <h3>المندوب</h3>
+    <p>المندوب الحر مش بيدفع أي حاجة لابعتلي. بيستلم الطلب من المحل، ويحصّل تمنه من العميل، ويرجّع للمحل نصيبه، وياخد مصاريف التوصيل. والمندوب التابع لمحل بيحاسب المحل زي ما هم متفقين.</p>
+    <h3>الممنوع</h3>
+    <p>الأوردرات الوهمية، وتغيير السعر على الباب، وبيع الأدوية أو أي حاجة ممنوعة قانوناً، والتعامل بشكل مسيء. وأي حد يعمل كده حسابه ممكن يتوقف.</p>
+    <h3>بياناتك</h3>
+    <p>بنحفظ اسمك، وأرقام تليفوناتك، وعنوانك ومكانه على الخريطة، وطلباتك وتقييماتك. ده علشان المحل والمندوب يوصلولك، وعلشان نحل أي مشكلة. والباسوورد بيتحفظ متشفّر، ومحدش يقدر يقراه.</p>
+    <p>عنوانك الكامل ورقمك بيظهروا للمحل اللي وافقت على عرضه وللمندوب اللي هيوصّل بس، بعد ما توافق. والمحلات التانية بتشوف المنطقة والشارع بس.</p>
+    <p>مش بنبيع بياناتك لأي حد. وتقدر تطلب تمسح حسابك وبياناتك في أي وقت من خدمة العملاء.</p>
+    <h3>المسؤولية</h3>
+    <p>ابعتلي بيحاول يوصّلك بمحلات ومندوبين محترمين بالتقييمات والشكاوى، بس مش مسؤول عن جودة البضاعة نفسها أو اللي بيحصل بين الطرفين. ولو عندك مشكلة، دوس "عندي مشكلة" في الأوردر وإحنا هنتابعها.</p>`;
+
+
+  // ---------- state ----------
+  const S = {
+    db: null, dbState: "loading", // loading | ready | none
+    role: store.get("ab_role"),
+    cid: store.get("ab_cid"),
+    sid: store.get("ab_sid"),
+    customer: null, customerLoaded: false,
+    shops: [], shopsLoaded: false,
+    view: null, // sub-view inside a role
+    form: {}, error: "", flash: "", busy: false,
+    myOrders: [], orderId: null, orderResponses: [],
+    shopOrders: [], shopResponses: {}, shopOrdersLoaded: false, shopOrderId: null,
+    miss: {}, offerId: null, payment: "كاش عند الاستلام",
+    charged: {}, shopTab: null,
+    stars: {}, ratingAgg: {}, ratingsList: [], complaints: [], topups: [], allOrders: [], allCustomers: [], ledgerList: [],
+    adminTab: null, complaintOrder: null, complaintBack: null, isOwner: false,
+    kid: store.get("ab_kid"), couriers: [], couriersLoaded: false, kOrders: [], kMine: [], courierPay: "prepaid"
+  };
+  let unsubLedger = null, unsubCouriers = null, unsubKOrders = null, unsubKMine = null, watchedKid = null;
+  const VEHICLES = ["عجلة", "موتوسيكل", "مشي"];
+  let unsubCustomer = null, unsubShops = null, unsubMyOrders = null, unsubOrderResp = null, unsubShopOrders = null, unsubShopResp = null;
+  let watchedShopId = null;
+  const ORDER_WINDOW_MS = 5 * 60 * 1000;
+  const CUSTOMER_FEE = 2, SHOP_FEE = 2;
+  const TAKEN = ["accepted", "delivering", "delivered"];
+  const RADIUS_M = 1000;
+  function parseCoords(str) {
+    const m = toLatin(str || "").match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);
+    if (!m) return null;
+    const lat = parseFloat(m[1]), lng = parseFloat(m[2]);
+    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+    return { lat, lng };
+  }
+  function distM(a, b) {
+    const R = 6371000, toR = (x) => x * Math.PI / 180;
+    const dLat = toR(b.lat - a.lat), dLng = toR(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a.lat)) * Math.cos(toR(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  const normArea = (x) => String(x || "").trim().replace(/^ال/, "").replace(/\s+/g, " ");
+  function areaMatch(x, y) {
+    const a = normArea(toLatin(x)), b = normArea(toLatin(y));
+    if (!a || !b) return false;
+    return a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
+  }
+  function fmtDist(m) { return m == null ? "" : m < 1000 ? toArabicDigits(String(Math.round(m / 10) * 10)) + " متر" : toArabicDigits((m / 1000).toFixed(1)) + " كيلو"; }
+  function balanceOf(shop) { return (shop.credit || 0) - (S.charged[shop.id] || 0); }
+  // shops of a category inside the 1 km circle of an address
+  function shopsInRange(cat, addr, onlyAvailable) {
+    const here = addr && addr.lat != null ? { lat: addr.lat, lng: addr.lng } : null;
+    const out = [];
+    S.shops.forEach((s) => {
+      if (s.category !== cat || s.blocked) return;
+      if (onlyAvailable && (!s.open || balanceOf(s) < SHOP_FEE + CUSTOMER_FEE)) return;
+      let d = null, ok = false;
+      if (here && s.lat != null) { d = distM(here, s); ok = d <= RADIUS_M; }
+      else if (addr && addr.area && s.area) ok = areaMatch(addr.area, s.area);
+      if (ok) out.push(Object.assign({}, s, { dist: d }));
+    });
+    return out.sort((a, b) => (a.dist == null ? 1e9 : a.dist) - (b.dist == null ? 1e9 : b.dist));
+  }
+
+  function set(patch) { Object.assign(S, patch); render(); }
+
+  // ---------- data ----------
+  function watchCustomer() {
+    if (unsubCustomer) { unsubCustomer(); unsubCustomer = null; }
+    if (!S.db || !S.cid) { S.customer = null; S.customerLoaded = true; return; }
+    S.customerLoaded = false;
+    unsubCustomer = S.db.doc("customers/" + S.cid).onSnapshot(
+      (snap) => { S.customer = snap.exists ? snap.data() : null; S.customerLoaded = true; render(); },
+      () => { S.customerLoaded = true; render(); }
+    );
+    watchMyOrders();
+  }
+  function watchMyOrders() {
+    if (unsubMyOrders) { unsubMyOrders(); unsubMyOrders = null; }
+    S.myOrders = [];
+    if (!S.db || !S.cid) return;
+    unsubMyOrders = S.db.collection("orders").where("customerId", "==", S.cid).onSnapshot(
+      (snap) => {
+        S.myOrders = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => b.createdAt - a.createdAt);
+        render();
+      },
+      () => {}
+    );
+  }
+  function watchOrderResponses(oid) {
+    if (unsubOrderResp) { unsubOrderResp(); unsubOrderResp = null; }
+    S.orderResponses = [];
+    if (!S.db || !oid) return;
+    unsubOrderResp = S.db.collection("responses").where("orderId", "==", oid).onSnapshot(
+      (snap) => { S.orderResponses = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); render(); },
+      () => {}
+    );
+  }
+  function watchShopOrders(sid) {
+    if (watchedShopId === sid) return;
+    if (unsubShopOrders) { unsubShopOrders(); unsubShopOrders = null; }
+    if (unsubShopResp) { unsubShopResp(); unsubShopResp = null; }
+    watchedShopId = sid; S.shopOrders = []; S.shopResponses = {}; S.shopOrdersLoaded = false;
+    if (!S.db || !sid) return;
+    let firstLoad = true;
+    unsubShopOrders = S.db.collection("orders").where("shopIds", "array-contains", sid).onSnapshot(
+      (snap) => {
+        const before = new Set(S.shopOrders.map((o) => o.id));
+        S.shopOrders = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => b.createdAt - a.createdAt);
+        S.shopOrdersLoaded = true;
+        if (!firstLoad && S.shopOrders.some((o) => !before.has(o.id) && isLive(o))) {
+          S.flash = "وصلك أوردر جديد"; S.newFlashAt = Date.now();
+        }
+        firstLoad = false;
+        render();
+      },
+      () => { S.shopOrdersLoaded = true; render(); }
+    );
+    unsubShopResp = S.db.collection("responses").where("shopId", "==", sid).onSnapshot(
+      (snap) => {
+        const m = {}; snap.docs.forEach((d) => { const r = d.data(); m[r.orderId] = r; });
+        S.shopResponses = m; render();
+      },
+      () => {}
+    );
+  }
+  const isLive = (o) => o.status === "open" && Date.now() < o.expiresAt;
+  function watchShops() {
+    if (unsubShops || !S.db) return;
+    unsubCouriers = S.db.collection("couriers").onSnapshot((snap) => {
+      S.couriers = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => a.createdAt - b.createdAt);
+      S.couriersLoaded = true; render();
+    }, () => { S.couriersLoaded = true; render(); });
+    unsubLedger = S.db.collection("ledger").onSnapshot((snap) => {
+      const m = {}; S.ledgerList = snap.docs.map((d) => d.data());
+      S.ledgerList.forEach((r) => { m[r.shopId] = (m[r.shopId] || 0) + (r.amount || 0); });
+      S.charged = m; render();
+    }, () => {});
+    S.db.collection("ratings").onSnapshot((snap) => {
+      const agg = {}; S.ratingsList = snap.docs.map((d) => d.data());
+      S.ratingsList.forEach((r) => { const a = agg[r.toId] || (agg[r.toId] = { sum: 0, count: 0 }); a.sum += r.stars || 0; a.count += 1; });
+      S.ratingAgg = agg; render();
+    }, () => {});
+    S.db.collection("complaints").onSnapshot((snap) => { S.complaints = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); render(); }, () => {});
+    S.db.collection("topups").onSnapshot((snap) => { S.topups = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); render(); }, () => {});
+    unsubShops = S.db.collection("shops").orderBy("createdAt", "asc").onSnapshot(
+      (snap) => { S.shops = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); S.shopsLoaded = true; render(); },
+      () => { S.shopsLoaded = true; render(); }
+    );
+  }
+  async function save(fn) {
+    if (S.busy) return;
+    S.busy = true; S.error = ""; render();
+    try { await fn(); }
+    catch (e) {
+      const code = e && e.code;
+      S.error = code === "invalid_argument" ? "مش قادر أحفظ. اتأكد إن النت شغال وجرّب تاني." :
+        code === "quota_exceeded" ? "المساحة خلصت في قاعدة البيانات التجريبية." :
+        "حصلت مشكلة في الحفظ، جرّب تاني.";
+    }
+    S.busy = false; render();
+  }
+
+  // ---------- actions ----------
+  function chooseRole(role) {
+    store.set("ab_role", role);
+    S.role = role; S.view = null; S.form = {}; S.error = ""; S.flash = "";
+    if (role === "customer") watchCustomer(); else watchShops();
+    if (role === "courier") watchedKid = null;
+    render();
+  }
+  function switchRole() { store.set("ab_role", null); set({ role: null, view: null, form: {}, error: "", flash: "" }); }
+
+  function readAddressForm(root) {
+    const g = (n) => (root.querySelector('[name="' + n + '"]') || {}).value || "";
+    return {
+      label: S.form.label || LABELS[0],
+      area: g("area").trim(), street: g("street").trim(), building: g("building").trim(), buildingName: g("buildingName").trim(),
+      floor: g("floor").trim(), apt: g("apt").trim(), landmark: g("landmark").trim(), buildingDesc: g("buildingDesc").trim(),
+      note: g("note").trim(), mapLink: g("mapLink").trim()
+    };
+  }
+  function withCoords(a) {
+    const c = parseCoords(a.mapLink);
+    return c ? Object.assign({}, a, c) : Object.assign({}, a, { lat: null, lng: null });
+  }
+  function addressError(a) {
+    if (!a.area) return "اكتب المنطقة أو الحي";
+    if (!a.street) return "اكتب اسم الشارع";
+    if (!a.building) return "اكتب رقم العمارة";
+    if (!a.floor) return "اكتب الدور";
+    if (!a.landmark) return "اكتب علامة مميزة جنب البيت، دي بتساعد الطيار جداً";
+    if (a.mapLink && !/^https?:\/\//i.test(a.mapLink) && !parseCoords(a.mapLink)) return "حط لينك من خرائط جوجل، أو الرقمين بتوع المكان زي 30.0444, 31.2357";
+    return "";
+  }
+  function phonesFrom(root) {
+    const g = (n) => ((root.querySelector('[name="' + n + '"]') || {}).value || "").trim();
+    return { phone: g("phone"), phone2: g("phone2"), landline: g("landline") };
+  }
+  function phonesError(ph) {
+    if (!validPhone(ph.phone)) return "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١";
+    if (ph.phone2 && !validPhone(ph.phone2)) return "رقم الموبايل التاني لازم يكون ١١ رقم ويبدأ بـ ٠١";
+    if (ph.landline && !/^0\d{7,9}$/.test(cleanPhone(ph.landline).replace(/-/g, ""))) return "رقم التليفون الأرضي لازم يبدأ بكود المحافظة، زي ٠٢٢٣٤٥٦٧٨٩";
+    return "";
+  }
+  function mapsUrl(a) {
+    if (a && a.lat != null) return "https://www.google.com/maps/search/?api=1&query=" + a.lat + "," + a.lng;
+    if (a && a.mapLink && /^https?:\/\//i.test(a.mapLink)) return a.mapLink;
+    const q = [a.buildingName, a.building, a.street, a.area, "مصر"].filter(Boolean).join(" ");
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+
+  function submitCustomer(root) {
+    const name = root.querySelector('[name="name"]').value.trim();
+    const ph = phonesFrom(root);
+    const addr = readAddressForm(root);
+    const pw = (root.querySelector('[name="password"]') || {}).value || "";
+    const terms = (root.querySelector('[name="terms"]') || {}).checked;
+    if (!name) return set({ error: "اكتب اسمك" });
+    const pe = phonesError(ph); if (pe) return set({ error: pe });
+    const pwe = passError(pw); if (pwe) return set({ error: pwe });
+    const ae = addressError(addr); if (ae) return set({ error: ae });
+    if (!terms) return set({ error: "لازم توافق على الشروط وسياسة الخصوصية" });
+    const cid = newId();
+    save(async () => {
+      if ((await findByPhone("customers", cleanPhone(ph.phone))).length) { S.error = "الرقم ده متسجّل قبل كده. ادخل بحسابك من \"عندي حساب\""; return; }
+      const pass = await makePass(pw);
+      await S.db.doc("customers/" + cid).set({
+        passSalt: pass.passSalt, passHash: pass.passHash, termsAt: Date.now(),
+        name, phone: cleanPhone(ph.phone), phone2: ph.phone2 ? cleanPhone(ph.phone2) : "", landline: ph.landline ? cleanPhone(ph.landline) : "", createdAt: Date.now(),
+        addresses: [Object.assign({ id: newId() }, withCoords(addr))], defaultAddress: 0
+      });
+      store.set("ab_cid", cid); S.cid = cid; S.pendingCid = cid; S.form = {}; S.view = null; S.flash = "أهلاً " + name + "، عنوانك اتحفظ";
+      watchCustomer();
+    });
+  }
+  function submitAddress(root) {
+    const addr = readAddressForm(root);
+    const ae = addressError(addr); if (ae) return set({ error: ae });
+    const list = (S.customer.addresses || []).slice();
+    list.push(Object.assign({ id: newId() }, withCoords(addr)));
+    save(async () => {
+      await S.db.doc("customers/" + S.cid).update({ addresses: list, defaultAddress: list.length - 1 });
+      S.form = {}; S.view = null; S.flash = "العنوان الجديد اتحفظ";
+    });
+  }
+  function submitEditAddress(root) {
+    const i = S.editIndex, list = (S.customer.addresses || []).slice();
+    if (i == null || !list[i]) return;
+    const addr = readAddressForm(root);
+    const ae = addressError(addr); if (ae) return set({ error: ae });
+    list[i] = Object.assign({ id: list[i].id || newId() }, withCoords(addr));
+    save(async () => {
+      await S.db.doc("customers/" + S.cid).update({ addresses: list });
+      S.form = {}; S.view = "addresses"; S.editIndex = null;
+    });
+  }
+  function pickAddress(i) {
+    if (!S.customer || S.customer.defaultAddress === i) return set({ view: null });
+    save(async () => { await S.db.doc("customers/" + S.cid).update({ defaultAddress: i }); S.view = null; });
+  }
+  function logoutCustomer() {
+    if (unsubCustomer) { unsubCustomer(); unsubCustomer = null; }
+    if (unsubMyOrders) { unsubMyOrders(); unsubMyOrders = null; }
+    store.set("ab_cid", null); set({ cid: null, customer: null, myOrders: [], view: null, flash: "" });
+  }
+
+  function submitShop(root) {
+    const g = (n) => ((root.querySelector('[name="' + n + '"]') || {}).value || "").trim();
+    const name = g("name"), area = g("area"), street = g("street"), building = g("building"), landmark = g("landmark"), mapLink = g("mapLink");
+    const ph = phonesFrom(root);
+    const category = S.form.category;
+    if (!name) return set({ error: "اكتب اسم المحل" });
+    if (!category) return set({ error: "اختار نوع المحل" });
+    const pe = phonesError(ph); if (pe) return set({ error: pe });
+    if (!area) return set({ error: "اكتب المنطقة أو الحي" });
+    if (!street) return set({ error: "اكتب شارع المحل" });
+    if (mapLink && !/^https?:\/\//i.test(mapLink) && !parseCoords(mapLink)) return set({ error: "حط الرقمين بتوع مكان المحل من خرائط جوجل، زي 30.0444, 31.2357" });
+    const spw = (root.querySelector('[name="password"]') || {}).value || "";
+    const spwe = passError(spw); if (spwe) return set({ error: spwe });
+    if (!(root.querySelector('[name="terms"]') || {}).checked) return set({ error: "لازم توافق على الشروط وسياسة الخصوصية" });
+    const sc = parseCoords(mapLink) || { lat: null, lng: null };
+    const sid = newId();
+    save(async () => {
+      const spass = await makePass(spw);
+      await S.db.doc("shops/" + sid).set({
+        passSalt: spass.passSalt, passHash: spass.passHash, termsAt: Date.now(),
+        name, category, phone: cleanPhone(ph.phone), phone2: ph.phone2 ? cleanPhone(ph.phone2) : "", landline: ph.landline ? cleanPhone(ph.landline) : "",
+        area, street, building, landmark, mapLink, lat: sc.lat, lng: sc.lng,
+        credit: GIFT_CREDIT, open: true, createdAt: Date.now()
+      });
+      store.set("ab_sid", sid); S.sid = sid; S.pendingSid = sid; S.form = {}; S.view = null;
+      S.flash = "محل " + name + " اتسجّل، ومعاه " + ar(GIFT_CREDIT) + " جنيه رصيد هدية";
+    });
+  }
+  function selectShop(id) { store.set("ab_sid", id); set({ sid: id, view: null, flash: "" }); }
+  function topup(n) {
+    const shop = S.shops.find((x) => x.id === S.sid); if (!shop) return;
+    save(async () => {
+      await S.db.doc("shops/" + S.sid).update({ credit: (shop.credit || 0) + n });
+      await S.db.doc("topups/" + newId()).set({ shopId: S.sid, amount: n, method: "تجريبي", at: Date.now() });
+      S.flash = "اتشحن " + ar(n) + " جنيه";
+    });
+  }
+  function submitEditShop(root) {
+    const g = (n) => ((root.querySelector('[name="' + n + '"]') || {}).value || "").trim();
+    const area = g("area"), street = g("street"), building = g("building"), landmark = g("landmark"), mapLink = g("mapLink");
+    if (!area) return set({ error: "اكتب المنطقة أو الحي" });
+    if (!street) return set({ error: "اكتب شارع المحل" });
+    if (mapLink && !parseCoords(mapLink) && !/^https?:\/\//i.test(mapLink)) return set({ error: "حط الرقمين بتوع مكان المحل من خرائط جوجل، زي 30.0444, 31.2357" });
+    const c = parseCoords(mapLink) || { lat: null, lng: null };
+    save(async () => {
+      await S.db.doc("shops/" + S.sid).update({ area, street, building, landmark, mapLink, lat: c.lat, lng: c.lng });
+      S.view = null; S.flash = "مكان المحل اتحدّث";
+    });
+  }
+  function vEditShop(shop) {
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>مكان ${esc(shop.name)}</h1>
+      <div class="field"><label for="earea">المنطقة أو الحي</label><input id="earea" name="area" value="${esc(shop.area || "")}"></div>
+      <div class="row">
+        <div class="field"><label for="estreet">الشارع</label><input id="estreet" name="street" value="${esc(shop.street || "")}"></div>
+        <div class="field"><label for="ebuilding">رقم العقار</label><input id="ebuilding" name="building" value="${esc(shop.building || "")}"></div>
+      </div>
+      <div class="field"><label for="elandmark">جنب إيه؟</label><input id="elandmark" name="landmark" value="${esc(shop.landmark || "")}"></div>
+      <div class="field"><label for="emap">مكان المحل على الخريطة: الرقمين من خرائط جوجل</label><input id="emap" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357" value="${esc(shop.mapLink || "")}">
+        <span class="mute" style="font-size:12px">اضغط ضغطة طويلة على المحل في خرائط جوجل وانسخ الرقمين. المحل هيستقبل الأوردرات اللي في دايرة ١ كيلو حواليه بس.</span></div>
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>احفظ</button>
+    </form></main>`;
+  }
+  function toggleOpen() {
+    const shop = S.shops.find((s) => s.id === S.sid); if (!shop) return;
+    save(async () => { await S.db.doc("shops/" + S.sid).update({ open: !shop.open }); });
+  }
+
+  // ----- orders -----
+  function startOrder(cat) {
+    set({ view: "newOrder", form: { category: cat || S.form.category || CATS[0], target: "all", shopId: null }, error: "", flash: "", catMsg: "" });
+  }
+  function curAddr() { const c = S.customer || {}; const l = c.addresses || []; return l[c.defaultAddress || 0] || l[0] || {}; }
+  function openShopsFor(cat) { return shopsInRange(cat, curAddr(), true); }
+
+  function submitOrder(root) {
+    const text = root.querySelector('[name="items"]').value;
+    const items = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+    const f = S.form, c = S.customer;
+    if (!items.length) return set({ error: "اكتب طلب واحد على الأقل، كل طلب في سطر" });
+    if (items.length > 40) return set({ error: "الطلب كبير، خليه ٤٠ سطر بالكتير" });
+    let targets;
+    if (f.target === "one") {
+      const s = shopsInRange(f.category, curAddr(), false).find((x) => x.id === f.shopId);
+      if (!s) return set({ error: "اختار المحل اللي هتبعتله" });
+      if (!s.open) return set({ error: "المحل ده مقفول دلوقتي، اختار محل تاني أو ابعت لكل المحلات" });
+      if (balanceOf(s) < SHOP_FEE + CUSTOMER_FEE) return set({ error: "المحل ده مش بيستقبل أوردرات دلوقتي، اختار محل تاني" });
+      targets = [s];
+    } else {
+      targets = openShopsFor(f.category).slice(0, 7);
+      if (!targets.length) return set({ error: "مفيش محلات " + f.category + " مفتوحة في دايرة ١ كيلو حواليك دلوقتي" });
+    }
+    const addrs = c.addresses || [];
+    const a = addrs[c.defaultAddress || 0] || addrs[0] || {};
+    const now = Date.now(), oid = newId();
+    save(async () => {
+      await S.db.doc("orders/" + oid).set({
+        customerId: S.cid, customerName: c.name, phone: c.phone,
+        address: Object.assign({}, a), phone2: c.phone2 || "", landline: c.landline || "",
+        category: f.category, items, mode: f.target === "one" ? "direct" : "compare",
+        shopIds: targets.map((s) => s.id), shopNames: targets.map((s) => s.name), shopDist: targets.map((s) => s.dist == null ? null : Math.round(s.dist)),
+        status: "open", createdAt: now, expiresAt: now + ORDER_WINDOW_MS
+      });
+      S.form = {}; S.view = "order"; S.orderId = oid; watchOrderResponses(oid);
+    });
+  }
+  function openOrder(oid) { S.orderId = oid; watchOrderResponses(oid); set({ view: "order", flash: "", error: "" }); }
+  function cancelOrder() {
+    const oid = S.orderId; if (!oid) return;
+    save(async () => { await S.db.doc("orders/" + oid).update({ status: "cancelled", cancelledAt: Date.now() }); });
+  }
+  function declineOrder(oid) {
+    save(async () => {
+      await S.db.doc("responses/" + oid + "_" + S.sid).set({ orderId: oid, shopId: S.sid, status: "declined", at: Date.now() });
+      S.shopOrderId = null;
+    });
+  }
+
+  // ---------- views ----------
+  const header = (right) => `<header class="bar"><span class="brand">ابعتلي</span>${right || ""}</header>`;
+
+  function vLoading(msg) { return header() + `<main><div class="center"><p class="mute">${esc(msg || "جاري التحميل…")}</p></div></main>`; }
+
+  function vNoDb() {
+    return header() + `<main><div class="center">
+      <h2>مش قادر أوصل لقاعدة البيانات</h2>
+      <p class="mute">اتأكد إن النت شغال وجرّب تاني.</p></div></main>`;
+  }
+
+  function vRole() {
+    return header() + `<main>
+      <h1>أهلاً في ابعتلي</h1>
+      <p class="mute">دي النسخة التجريبية. اختار الجهاز ده هيشتغل إزاي، وتقدر تغيّر بعدين.</p>
+      <button class="role" data-act="role" data-v="customer"><b>أنا عميل</b><span class="mute">بكتب طلبي، والمحلات اللي حواليا تبعتلي أسعارها</span></button>
+      <button class="role" data-act="role" data-v="shop"><b>أنا محل</b><span class="mute">بستقبل الأوردرات، وأسعّرها، وأبعتها للعميل</span></button>
+      ${S.isOwner ? `<button class="role" data-act="role" data-v="admin" style="border-color:var(--ink)"><b>لوحة التحكم</b><span class="mute">ليك انت بس كصاحب التطبيق: المحلات والعملاء والمندوبين والشحن والشكاوى</span></button>` : ""}
+      <button class="role" data-act="role" data-v="courier"><b>أنا مندوب</b><span class="mute">بوصّل الأوردرات من المحلات للعملاء، تابع لمحل أو حر</span></button>
+      <div class="note">نصيحة للتجربة: افتح "أنا عميل" على الموبايل، و"أنا محل" على اللابتوب.</div>
+    </main>`;
+  }
+
+  function addressFields(a) {
+    a = a || {};
+    const label = S.form.label || a.label || LABELS[0];
+    return `
+      <div class="field"><label>اسم العنوان</label><div class="chips">
+        ${LABELS.map((l) => `<button type="button" class="chip ${l === label ? "on" : ""}" data-act="label" data-v="${esc(l)}">${esc(l)}</button>`).join("")}
+      </div></div>
+      <div class="field"><label for="area">المنطقة أو الحي</label><input id="area" name="area" placeholder="مثلاً: الدقي، شبرا، المعادي" value="${esc(a.area)}"></div>
+      <div class="field"><label for="street">الشارع</label><input id="street" name="street" placeholder="مثلاً: شارع الجلاء، أو حارة متفرعة منه" value="${esc(a.street)}"></div>
+      <div class="row">
+        <div class="field"><label for="building">رقم العمارة</label><input id="building" name="building" value="${esc(a.building)}"></div>
+        <div class="field"><label for="buildingName">اسم العمارة، لو ليها</label><input id="buildingName" name="buildingName" placeholder="مثلاً: برج النور" value="${esc(a.buildingName)}"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="floor">الدور</label><input id="floor" name="floor" placeholder="مثلاً: التالت" value="${esc(a.floor)}"></div>
+        <div class="field"><label for="apt">رقم الشقة</label><input id="apt" name="apt" value="${esc(a.apt)}"></div>
+      </div>
+      <div class="field"><label for="landmark">جنب إيه؟ علامة مميزة تساعد الطيار</label><input id="landmark" name="landmark" placeholder="مثلاً: قصاد مسجد النور، جنب صيدلية العزبي" value="${esc(a.landmark)}"></div>
+      <div class="field"><label for="buildingDesc">وصف العمارة، لو فيه</label><textarea id="buildingDesc" name="buildingDesc" rows="2" placeholder="مثلاً: عمارة بيضا بلكونات بني، بابها حديد أخضر، تحتها محل موبايلات">${esc(a.buildingDesc)}</textarea></div>
+      <div class="field"><label for="note">ملاحظة للطيار، لو حابب</label><input id="note" name="note" placeholder="مثلاً: رن الجرس مرتين، أو الأسانسير عطلان" value="${esc(a.note)}"></div>
+      <div class="field"><label for="mapLink">مكانك على الخريطة: الرقمين من خرائط جوجل</label><input id="mapLink" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357" value="${esc(a.mapLink)}">
+        <span class="mute" style="font-size:12px">افتح خرائط جوجل، واضغط ضغطة طويلة على باب العمارة، هيظهر فوق رقمين زي 30.0444, 31.2357. انسخهم وحطهم هنا. دول اللي بيحددوا المحلات اللي في دايرة ١ كيلو حواليك. ولو ماحطيتهمش، هنبعت للمحلات اللي في نفس المنطقة. في التطبيق الحقيقي ده هيبقى دبوس على الخريطة.</span></div>`;
+  }
+
+  const roleSwitch = `<button class="link" data-act="switchRole">غيّر الدور</button>`;
+
+  function vCustomerSignup() {
+    return header(`<button class="link" data-act="switchRole">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>سجّل بياناتك مرة واحدة</h1>
+      <p class="mute">الاسم والرقم والعنوان بيتحفظوا لكل طلباتك الجاية</p>
+      <div class="field"><label for="name">اسمك</label><input id="name" name="name" autocomplete="name"></div>
+      ${phoneFields("")}
+      <div class="sep"></div>
+      ${passField("cpw")}
+      <h2>العنوان بالتفصيل</h2>
+      ${addressFields()}
+      ${termsField()}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>ثبّت بياناتي</button>
+      <button type="button" class="link" data-act="view" data-v="">عندي حساب، عايز أدخل</button>
+    </form></main>`;
+  }
+
+  const passField = (id) => `<div class="field"><label for="${id}">الباسوورد، ٤ حروف أو أرقام على الأقل</label><input id="${id}" name="password" type="password" autocomplete="new-password"></div>`;
+  const termsField = () => `<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);font-weight:500"><input type="checkbox" name="terms" id="terms_chk" style="width:22px;height:22px;flex:none;margin-top:3px"><span>موافق على <button type="button" class="link" data-act="showTerms" style="padding:0">شروط الاستخدام وسياسة الخصوصية</button></span></label>`;
+  function phoneFields(px) {
+    return `<div class="field"><label for="${px}phone">رقم الموبايل</label><input id="${px}phone" name="phone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx"></div>
+      <div class="row">
+        <div class="field"><label for="${px}phone2">موبايل تاني، لو فيه</label><input id="${px}phone2" name="phone2" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx"></div>
+        <div class="field"><label for="${px}landline">تليفون أرضي، لو فيه</label><input id="${px}landline" name="landline" inputmode="tel" dir="ltr" style="text-align:right" placeholder="02xxxxxxxx"></div>
+      </div>`;
+  }
+  function addrLine(a) {
+    const parts = [a.area, a.street, a.building && ("عمارة " + a.building + (a.buildingName ? " (" + a.buildingName + ")" : "")), a.floor && ("الدور " + a.floor), a.apt && ("شقة " + a.apt)].filter(Boolean);
+    return toArabicDigits(parts.join("، "));
+  }
+  function toArabicDigits(s) { return String(s).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]); }
+
+  function vCustomerHome() {
+    const c = S.customer;
+    const addrs = c.addresses || [];
+    const a = addrs[c.defaultAddress || 0] || addrs[0] || {};
+    return header(`<span class="pill">عميل</span>${roleSwitch}`) + `<main>
+      ${S.flash ? `<div class="ok">${esc(S.flash)}</div>` : ""}
+      <h1>أهلاً يا ${esc(c.name)}</h1>
+      <button class="item" data-act="view" data-v="addresses">
+        <span class="t"><b>${esc(a.label || "العنوان")} · ${esc(addrLine(a))}</b><span class="mute">جنب ${esc(a.landmark || "")}</span></span>
+        <span class="tag">غيّر</span>
+      </button>
+      <div class="hero">
+        <h2>اكتب طلبك، والمحلات اللي حواليك تبعتلك أسعارها</h2>
+        <button class="btn" style="background:#FFF7F0;color:var(--or-d)" data-act="startOrder">اكتب طلبك</button>
+      </div>
+      <h2>اطلب من</h2>
+      <div class="cats">${CATS.map((x) => `<button class="cat" style="font-family:inherit;cursor:pointer" data-act="startOrder" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      ${S.myOrders.length ? `<div style="display:flex;justify-content:space-between;align-items:center"><h2>طلباتي</h2>${S.myOrders.length > 3 ? `<button class="link" data-act="view" data-v="myOrders">كل الطلبات</button>` : ""}</div>
+        ${S.myOrders.slice(0, 3).map(orderRow).join("")}` : ""}
+      <button class="link" data-act="logoutCustomer" style="align-self:flex-start">تسجيل خروج</button>
+    </main>`;
+  }
+
+  // ----- order views (customer) -----
+  function fmtLeft(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return toArabicDigits(Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"));
+  }
+  const countdown = (until) => `<span data-until="${until}">${fmtLeft(until - Date.now())}</span>`;
+  function orderStatus(o) {
+    if (o.status === "cancelled") return { t: "اتلغى", c: "#5B635E", bg: "#EFECE5" };
+    if (o.status === "accepted") return { t: "بيتجهّز", c: "#14532D", bg: "#DCFCE7" };
+    if (o.status === "delivering") return { t: "في الطريق", c: "#9A3412", bg: "#FFF4EC" };
+    if (o.status === "delivered") return { t: "اتسلّم", c: "#14532D", bg: "#DCFCE7" };
+    if (o.status === "open" && Date.now() < o.expiresAt) return { t: "مستني الأسعار", c: "#9A3412", bg: "#FFF4EC" };
+    if (o.status === "open") return { t: "الوقت خلص", c: "#5B635E", bg: "#EFECE5" };
+    return { t: o.status, c: "#14532D", bg: "#DCFCE7" };
+  }
+  function timeAgo(ts) {
+    const m = Math.floor((Date.now() - ts) / 60000);
+    if (m < 1) return "دلوقتي";
+    if (m < 60) return "من " + ar(m) + " دقيقة";
+    const h = Math.floor(m / 60); if (h < 24) return "من " + ar(h) + " ساعة";
+    return "من " + ar(Math.floor(h / 24)) + " يوم";
+  }
+  function orderRow(o) {
+    const st = orderStatus(o);
+    return `<button class="item" data-act="openOrder" data-v="${esc(o.id)}">
+      <span class="t"><b>${esc(o.category)} · ${ar(o.items.length)} طلب</b><span class="mute">${esc(o.mode === "direct" ? "لـ " + (o.shopNames || [])[0] : "لـ " + ar((o.shopIds || []).length) + " محل")} · ${timeAgo(o.createdAt)}</span></span>
+      <span class="tag" style="background:${st.bg};color:${st.c}">${st.t}</span></button>`;
+  }
+
+  function vNewOrder() {
+    const f = S.form, c = S.customer;
+    const addrs = c.addresses || [];
+    const a = addrs[c.defaultAddress || 0] || addrs[0] || {};
+    const catShops = shopsInRange(f.category, a, false);
+    const reach = openShopsFor(f.category).slice(0, 7).length;
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>عايز إيه النهارده؟</h1>
+      <div class="field"><label>نوع المحل</label><div class="chips">
+        ${CATS.map((x) => `<button type="button" class="chip ${x === f.category ? "on" : ""}" data-act="orderCat" data-v="${esc(x)}">${esc(x)}</button>`).join("")}
+      </div></div>
+      <div class="field"><label>هتبعت لمين؟</label><div class="row">
+        <button type="button" class="chip ${f.target !== "one" ? "on" : ""}" data-act="target" data-v="all">قارن الأسعار</button>
+        <button type="button" class="chip ${f.target === "one" ? "on" : ""}" data-act="target" data-v="one">محل معين</button>
+      </div></div>
+      ${f.target === "one" ? (catShops.length ? catShops.map((s) => `<button type="button" class="item" data-act="pickShop" data-v="${esc(s.id)}" style="${f.shopId === s.id ? "border:2px solid var(--or)" : ""}">
+          <span class="t"><b>${esc(s.name)}</b><span class="mute">${esc(s.street)}${s.dist != null ? " · " + fmtDist(s.dist) : ""}</span></span>
+          <span class="tag">${s.open ? (f.shopId === s.id ? "المختار" : "مفتوح") : "مقفول"}</span></button>`).join("")
+        : `<div class="note">مفيش محلات ${esc(f.category)} في دايرة ١ كيلو حواليك</div>`)
+        : `<p class="mute">${reach ? "الطلب هيوصل لـ " + ar(reach) + " محل " + esc(f.category) + " مفتوح في دايرة ١ كيلو حواليك" : "مفيش محلات " + esc(f.category) + " مفتوحة في دايرة ١ كيلو حواليك دلوقتي"}</p>`}
+      <div class="field"><label for="items">اكتب كل طلب في سطر، بالكمية والنوع لو تعرفه</label>
+        <textarea id="items" name="items" rows="7" placeholder="٢ كيلو سكر&#10;زيت كريستال ١ لتر&#10;طبق بيض"></textarea></div>
+      <div class="item" style="cursor:default"><span class="t"><b>التوصيل لـ ${esc(a.label || "")} · ${esc(addrLine(a))}</b><span class="mute">جنب ${esc(a.landmark || "")}</span></span></div>
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>${f.target === "one" ? "ابعت للمحل" : "ابعت للمحلات"}</button>
+    </form></main>`;
+  }
+
+  function vOrder() {
+    const o = S.myOrders.find((x) => x.id === S.orderId);
+    if (!o) return vLoading();
+    const st = orderStatus(o);
+    const live = isLive(o);
+    const resp = S.orderResponses;
+    const declined = resp.filter((r) => r.status === "declined");
+    const nameOf = (sid) => { const i = (o.shopIds || []).indexOf(sid); return i >= 0 ? o.shopNames[i] : "محل"; };
+    const waiting = (o.shopIds || []).length - resp.length;
+    return header(`<button class="link" data-act="view" data-v="">الرئيسية</button>`) + `<main>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <h2>طلب ${esc(o.category)}</h2><span class="tag" style="background:${st.bg};color:${st.c}">${st.t}</span>
+        </div>
+        ${live ? `<div class="note" style="display:flex;justify-content:space-between;align-items:center"><span>المحلات بتسعّر طلبك</span><b style="font-family:Cairo;font-size:20px">باقي ${countdown(o.expiresAt)}</b></div>` : ""}
+        <p class="mute">${o.mode === "direct" ? "اتبعت لـ " + esc(o.shopNames[0]) + " بس" : "اتبعت لـ " + ar(o.shopIds.length) + " محل: " + o.shopNames.map(esc).join("، ")}</p>
+        ${o.status === "open" ? `<div class="row">
+          <div class="card" style="padding:10px"><span class="mute">لسه بيسعّروا</span><b style="font-family:Cairo;font-size:22px">${ar(Math.max(0, waiting))}</b></div>
+          <div class="card" style="padding:10px"><span class="mute">اعتذروا</span><b style="font-family:Cairo;font-size:22px">${ar(declined.length)}</b></div>
+        </div>
+        ${declined.length ? `<p class="mute">اعتذر: ${declined.map((r) => esc(nameOf(r.shopId))).join("، ")}</p>` : ""}` : ""}
+      </div>
+      ${offersBlock(o)}
+      ${customerRateBlock(o)}
+      ${complaintStatusLine(o.id, "customer")}
+      ${TAKEN.indexOf(o.status) >= 0 ? `<button class="btn ghost small" data-act="complain" data-v="${esc(o.id)}">عندي مشكلة في الأوردر ده</button>` : ""}
+      <div class="card"><h3>طلباتك</h3>${o.items.map((t, i) => `<p>${toArabicDigits(i + 1)}. ${esc(t)}</p>`).join("")}</div>
+      ${o.status === "open" ? `<button class="btn ghost" data-act="cancelOrder" ${S.busy ? "disabled" : ""}>إلغي الطلب</button>` : `<button class="btn ghost" data-act="startOrder" data-v="${esc(o.category)}">اطلب تاني</button>`}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+    </main>`;
+  }
+
+  function sortedOffers() {
+    return S.orderResponses.filter((r) => r.status === "priced").slice()
+      .sort((a, b) => (a.missing - b.missing) || (a.total - b.total));
+  }
+  function offersBlock(o) {
+    const offers = sortedOffers();
+    if (TAKEN.indexOf(o.status) >= 0) {
+      const stepIdx = { accepted: 1, delivering: 2, delivered: 3 }[o.status];
+      const steps = ["المحل وافق على طلبك", "المحل بيجهّز الطلب", "خرج مع الطيار", "اتسلّم"];
+      return `<div class="card" style="border:2px solid var(--green)">
+        <h2>${o.status === "delivered" ? "طلبك وصل، بالهنا والشفا" : o.status === "delivering" ? "طلبك في الطريق" : "المحل بيجهّز طلبك"}</h2>
+        <p class="mute">من ${esc(o.acceptedShopName)} · ${esc(o.payment || "كاش عند الاستلام")}</p>
+        ${o.courierName ? `<p>المندوب: <b>${esc(o.courierName)}</b> · <span dir="ltr">${esc(o.courierPhone)}</span></p>` : ""}
+        <p style="font-family:Cairo;font-size:26px;font-weight:800">${ar(o.acceptedTotal)} جنيه</p>
+        <div style="display:flex;flex-direction:column;gap:0">
+          ${steps.map((t, i) => {
+            const done = i <= stepIdx, cur = i === stepIdx && o.status !== "delivered";
+            return `<div style="display:flex;gap:12px;align-items:flex-start">
+              <span style="display:flex;flex-direction:column;align-items:center">
+                <span style="width:20px;height:20px;border-radius:10px;${done ? "background:" + (cur ? "var(--or)" : "var(--green)") : "border:2px solid #CFCAC0"}"></span>
+                ${i < steps.length - 1 ? `<span style="width:2px;height:24px;background:${i < stepIdx ? "var(--green)" : "var(--line)"}"></span>` : ""}
+              </span>
+              <span style="font-size:15px;${cur ? "font-weight:700" : done ? "" : "color:var(--mute)"}">${t}</span></div>`;
+          }).join("")}
+        </div>
+        ${o.acceptedResponseId ? `<button class="btn ghost small" data-act="openOffer" data-v="${esc(o.acceptedResponseId)}">تفاصيل العرض</button>` : ""}
+      </div>`;
+    }
+    if (o.status !== "open") return "";
+    if (!offers.length) return isLive(o) ? `<div class="note">أول ما محل يسعّر طلبك، العرض هيظهر هنا على طول</div>` : `<div class="note">محدش سعّر طلبك في الوقت ده. جرّب تبعته تاني</div>`;
+    const cheapestFull = offers.find((r) => !r.missing);
+    return `<h2>العروض اللي وصلت <span class="tag">${ar(offers.length)}</span></h2>
+      ${offers.map((r) => {
+        const best = cheapestFull && r.id === cheapestFull.id;
+        const have = o.items.length - r.missing;
+        return `<button class="item" data-act="openOffer" data-v="${esc(r.id)}" style="flex-direction:column;align-items:stretch;gap:8px;${best ? "border:2px solid var(--green)" : ""}">
+          <span style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:Cairo;font-size:18px">${esc(r.shopName)}<span class="mute" style="font-weight:400;font-size:13px">${ratingText(r.shopId)}</span>${(() => { const i = (o.shopIds || []).indexOf(r.shopId); const d = o.shopDist && i >= 0 ? o.shopDist[i] : null; return d != null ? ` <span class="mute" style="font-weight:400;font-size:13px">· ${fmtDist(d)}</span>` : ""; })()}</b>${best ? `<span class="tag" style="background:var(--green-l);color:#14532D">أرخص عرض كامل</span>` : ""}</span>
+          <span style="display:flex;justify-content:space-between;align-items:flex-end">
+            <span class="mute" style="color:${r.missing ? "#9A3412" : "#14532D"};font-weight:600">${r.missing ? "ناقصه " + ar(r.missing) + "، متوفر " + ar(have) + " من " + ar(o.items.length) : "كل الطلبات متوفرة"}</span>
+            <span style="display:flex;flex-direction:column;align-items:flex-end"><b style="font-family:Cairo;font-size:24px">${ar(r.total + CUSTOMER_FEE)} جنيه</b><span class="mute" style="font-size:12px">شامل التوصيل ${ar(r.delivery)} جنيه</span></span>
+          </span></button>`;
+      }).join("")}`;
+  }
+  function vOffer() {
+    const o = S.myOrders.find((x) => x.id === S.orderId);
+    const r = S.orderResponses.find((x) => x.id === S.offerId);
+    if (!o || !r) return vLoading();
+    const canAccept = o.status === "open";
+    return header(`<button class="link" data-act="view" data-v="order">رجوع للعروض</button>`) + `<main>
+      <div class="card">
+        <h1>${esc(r.shopName)}</h1>
+        <p class="mute">${esc(r.shopStreet || "")}</p>
+        <div class="sep"></div>
+        ${o.items.map((t, i) => `<p style="display:flex;justify-content:space-between;gap:8px"><span style="${r.prices[i] == null ? "text-decoration:line-through;color:var(--mute)" : ""}">${esc(t)}</span><b>${r.prices[i] == null ? `<span class="mute">مش موجود</span>` : ar(r.prices[i]) + " جنيه"}</b></p>`).join("")}
+      </div>
+      ${r.note ? `<div class="note" style="background:#EEF2FF;border-color:#C7D2FE;color:#312E81">المحل كتب: ${esc(r.note)}</div>` : ""}
+      <div class="card">
+        <p style="display:flex;justify-content:space-between"><span class="mute">الطلبات</span><span>${ar(r.subtotal)} جنيه</span></p>
+        <p style="display:flex;justify-content:space-between"><span class="mute">التوصيل</span><span>${ar(r.delivery)} جنيه</span></p>
+        <p style="display:flex;justify-content:space-between"><span class="mute">خدمة ابعتلي</span><span>${ar(CUSTOMER_FEE)} جنيه</span></p>
+        <div class="sep"></div>
+        <p style="display:flex;justify-content:space-between;font-family:Cairo;font-size:24px;font-weight:800"><span>الإجمالي</span><span>${ar(r.total + CUSTOMER_FEE)} جنيه</span></p>
+      </div>
+      ${canAccept ? `<div class="row">
+          ${["كاش عند الاستلام", "إنستاباي أو محفظة"].map((pm) => `<button class="chip ${S.payment === pm ? "on" : ""}" data-act="payment" data-v="${esc(pm)}">${esc(pm)}</button>`).join("")}
+        </div>
+        <button class="btn" data-act="acceptOffer" data-v="${esc(r.id)}" ${S.busy ? "disabled" : ""}>موافق، ابعتلي</button>` :
+        o.acceptedResponseId === r.id ? `<div class="ok">ده العرض اللي وافقت عليه</div>` : ""}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+    </main>`;
+  }
+  function acceptOffer(rid) {
+    const o = S.myOrders.find((x) => x.id === S.orderId);
+    const r = S.orderResponses.find((x) => x.id === rid);
+    if (!o || !r || o.status !== "open") return;
+    save(async () => {
+      await S.db.doc("orders/" + o.id).update({
+        status: "accepted", acceptedShopId: r.shopId, acceptedShopName: r.shopName, acceptedResponseId: r.id,
+        acceptedSubtotal: r.subtotal, acceptedDelivery: r.delivery, customerFee: CUSTOMER_FEE,
+        acceptedTotal: r.total + CUSTOMER_FEE, payment: S.payment, acceptedAt: Date.now()
+      });
+      await S.db.doc("ledger/" + o.id).set({ shopId: r.shopId, orderId: o.id, amount: SHOP_FEE + CUSTOMER_FEE, shopFee: SHOP_FEE, customerFee: CUSTOMER_FEE, at: Date.now() });
+      S.view = "order";
+    });
+  }
+
+  function vMyOrders() {
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main><h1>طلباتي</h1>${S.myOrders.map(orderRow).join("")}</main>`;
+  }
+
+  function vAddresses() {
+    const c = S.customer, addrs = c.addresses || [];
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main>
+      <h1>عناويني</h1>
+      ${addrs.map((a, i) => `<div class="card" style="padding:12px;gap:8px;${i === (c.defaultAddress || 0) ? "border:2px solid var(--green)" : ""}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(a.label)} · ${esc(addrLine(a))}</b>${i === (c.defaultAddress || 0) ? `<span class="tag" style="background:var(--green-l);color:#14532D">المختار</span>` : ""}</div>
+        <span class="mute">جنب ${esc(a.landmark)}${a.note ? " · " + esc(a.note) : ""}</span>
+        <span class="mute" style="font-size:12px;color:${a.lat != null ? "#14532D" : "#9A3412"}">${a.lat != null ? "مكانه على الخريطة متحدد" : "مكانه على الخريطة مش متحدد"}</span>
+        <div class="row">${i === (c.defaultAddress || 0) ? "" : `<button class="btn small" data-act="pickAddress" data-v="${i}">اختار العنوان ده</button>`}<button class="btn ghost small" data-act="editAddress" data-v="${i}">عدّل</button></div>
+      </div>`).join("")}
+      <button class="btn ghost" data-act="view" data-v="newAddress">ضيف عنوان جديد</button>
+    </main>`;
+  }
+
+  function vEditAddress() {
+    const a = (S.customer.addresses || [])[S.editIndex] || {};
+    return header(`<button class="link" data-act="view" data-v="addresses">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>عدّل العنوان</h1>
+      ${addressFields(a)}
+      <p class="mute" style="font-size:13px">الأوردرات القديمة هتفضل بالعنوان القديم، والجديدة هتاخد العنوان ده</p>
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>احفظ التعديل</button>
+    </form></main>`;
+  }
+  function vNewAddress() {
+    return header(`<button class="link" data-act="view" data-v="addresses">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>عنوان جديد</h1>
+      ${addressFields()}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>احفظ العنوان</button>
+    </form></main>`;
+  }
+
+  function vShopPick() {
+    return header(`<span class="pill">محل</span><button class="link" data-act="switchRole">غيّر لـ عميل</button>`) + `<main>
+      <h1>اختار محلك</h1>
+      <p class="mute">في التجربة تقدر تعمل كذا محل وتبدّل بينهم، علشان تشوف العروض بتوصل من أكتر من محل</p>
+      ${!S.shopsLoaded ? `<p class="mute">جاري التحميل…</p>` : S.shops.length ? S.shops.map((s) => `<button class="item" data-act="selectShop" data-v="${esc(s.id)}">
+        <span class="t"><b>${esc(s.name)}</b><span class="mute">${esc(s.category)} · ${esc(s.street)}</span></span>
+        <span class="tag">${s.open ? "مفتوح" : "مقفول"}</span></button>`).join("") : `<div class="note">لسه مفيش محلات. سجّل أول محل.</div>`}
+      <button class="btn" data-act="view" data-v="newShop">سجّل محل جديد</button>
+    </main>`;
+  }
+
+  function vNewShop() {
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>سجّل محلك</h1>
+      <div class="field"><label for="sname">اسم المحل</label><input id="sname" name="name" placeholder="مثلاً: ماركت الأمل"></div>
+      <div class="field"><label>نوع المحل</label><div class="chips">
+        ${CATS.map((x) => `<button type="button" class="chip ${S.form.category === x ? "on" : ""}" data-act="category" data-v="${esc(x)}">${esc(x)}</button>`).join("")}
+      </div></div>
+      ${phoneFields("s")}
+      <div class="field"><label for="sarea">المنطقة أو الحي</label><input id="sarea" name="area" placeholder="مثلاً: الدقي"></div>
+      <div class="row">
+        <div class="field"><label for="sstreet">الشارع</label><input id="sstreet" name="street" placeholder="مثلاً: شارع الجلاء"></div>
+        <div class="field"><label for="sbuilding">رقم العقار</label><input id="sbuilding" name="building"></div>
+      </div>
+      <div class="field"><label for="slandmark">جنب إيه؟</label><input id="slandmark" name="landmark"></div>
+      <div class="field"><label for="smapLink">مكان المحل على الخريطة: الرقمين من خرائط جوجل</label><input id="smapLink" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357">
+        <span class="mute" style="font-size:12px">اضغط ضغطة طويلة على المحل في خرائط جوجل وانسخ الرقمين. المحل هيستقبل الأوردرات اللي في دايرة ١ كيلو حواليه بس.</span></div>
+      ${passField("spw")}
+      ${termsField()}
+      <div class="note">كل محل جديد بياخد ${ar(GIFT_CREDIT)} جنيه رصيد هدية، يعني ${ar(GIFT_CREDIT / 4)} أوردر ببلاش</div>
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>سجّل المحل</button>
+    </form></main>`;
+  }
+
+  function vShopHome(shop) {
+    const bal = balanceOf(shop), used = S.charged[shop.id] || 0;
+    return header(`<span class="pill">محل</span><button class="link" data-act="view" data-v="pick">خروج</button><button class="link" data-act="switchRole">غيّر الدور</button>`) + `<main>
+      ${S.flash ? `<div class="ok">${esc(S.flash)}</div>` : ""}
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1"><h1>${esc(shop.name)} ${ratingBadge(shop.id)}</h1><p class="mute">${esc(shop.category)} · ${esc([shop.area, shop.street].filter(Boolean).join("، "))}${shop.landmark ? " · جنب " + esc(shop.landmark) : ""}</p>
+            <p class="mute" style="font-size:13px">${shop.lat != null ? "بيستقبل الأوردرات في دايرة ١ كيلو حواليه" : "مكانه على الخريطة مش متحدد، فبيستقبل أوردرات منطقة " + esc(shop.area || "—") + " بس"} · <button class="link" data-act="view" data-v="editShop" style="font-size:13px">عدّل المكان</button> · <button class="link" data-act="view" data-v="myCouriers" style="font-size:13px">المندوبين (${ar(onlineCouriersFor(shop).length)} متاح)</button></p></div>
+          <button class="chip ${shop.open ? "on" : ""}" data-act="toggleOpen">${shop.open ? "مفتوح" : "مقفول"}</button>
+        </div>
+        <div class="row">
+          <div class="card" style="padding:12px;${bal < 20 ? "border-color:#FBD5BB;background:var(--peach)" : ""}"><span class="mute">الرصيد</span><b style="font-family:Cairo;font-size:24px">${ar(bal)} جنيه</b><span class="mute" style="font-size:12px">يكفي ${ar(Math.max(0, Math.floor(bal / (SHOP_FEE + CUSTOMER_FEE))))} أوردر</span></div>
+          <div class="card" style="padding:12px"><span class="mute">اتخصم لحد دلوقتي</span><b style="font-family:Cairo;font-size:24px">${ar(used)} جنيه</b><span class="mute" style="font-size:12px">على ${ar(used / (SHOP_FEE + CUSTOMER_FEE))} أوردر · منهم ${ar(used / 2)} من العملاء</span></div>
+        </div>
+        ${bal < SHOP_FEE + CUSTOMER_FEE ? `<div class="note">رصيدك خلص، ومش هتوصلك أوردرات جديدة لحد ما تشحن</div>` : bal < 20 ? `<div class="note">رصيدك قرب يخلص، اشحن علشان ماتفوّتش أوردرات</div>` : ""}
+        ${topupBlock(shop)}
+      </div>
+      ${shopOrdersBlock(shop)}
+    </main>`;
+  }
+
+  function shopBuckets() {
+    const mine = (o) => o.acceptedShopId === S.sid;
+    const r = (o) => S.shopResponses[o.id];
+    const b = { new: [], waiting: [], prepare: [], out: [], done: [], past: [] };
+    S.shopOrders.forEach((o) => {
+      if (o.status === "accepted" && mine(o)) b.prepare.push(o);
+      else if (o.status === "delivering" && mine(o)) b.out.push(o);
+      else if (o.status === "delivered" && mine(o)) b.done.push(o);
+      else if (isLive(o) && !r(o)) b.new.push(o);
+      else if (o.status === "open" && r(o) && r(o).status === "priced") b.waiting.push(o);
+      else b.past.push(o);
+    });
+    return b;
+  }
+  const TABS = [["new", "جديدة"], ["prepare", "جهّزها"], ["out", "مع المندوب"], ["waiting", "مستني العميل"], ["done", "اتسلّمت"], ["past", "فاتت"]];
+  function shopOrdersBlock(shop) {
+    if (!S.shopOrdersLoaded) return `<p class="mute">جاري تحميل الأوردرات…</p>`;
+    const b = shopBuckets();
+    let tab = S.shopTab;
+    if (!tab) tab = ["new", "prepare", "out", "waiting"].find((k) => b[k].length) || "new";
+    const list = b[tab];
+    const sel = list.find((o) => o.id === S.shopOrderId) || list[0] || null;
+    const empty = { new: shop.open ? "مفيش أوردرات جديدة دلوقتي. اطلب من الموبايل كعميل، والأوردر هيظهر هنا على طول." : "المحل مقفول، مش هتوصلك أوردرات جديدة.",
+      prepare: "مفيش أوردرات مستنية تتجهّز", out: "مفيش أوردرات مع المندوب دلوقتي", waiting: "مفيش أوردرات مستنية رد العميل", done: "لسه مفيش أوردرات اتسلّمت", past: "مفيش أوردرات فاتت" }[tab];
+    const tabs = `<div class="chips">${TABS.map(([k, t]) => {
+      const n = b[k].length, hot = (k === "new" || k === "prepare") && n;
+      return `<button class="chip ${k === tab ? "on" : ""}" data-act="shopTab" data-v="${k}">${t}${n ? ` <span style="display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;margin-right:4px;background:${hot ? "var(--or)" : k === tab ? "#fff" : "var(--bg)"};color:${hot ? "#fff" : "var(--ink)"}">${ar(n)}</span>` : ""}</button>`;
+    }).join("")}</div>`;
+    return `${tabs}<div class="shopgrid"><div class="col">${list.length ? list.slice(0, 20).map((o) => shopOrderRow(o, sel && sel.id === o.id)).join("") : `<div class="note">${empty}</div>`}</div><div class="col">${sel ? shopOrderDetail(sel) : ""}</div></div>`;
+  }
+  function shopOrderState(o) {
+    const r = S.shopResponses[o.id];
+    if (TAKEN.indexOf(o.status) >= 0) {
+      if (o.acceptedShopId !== S.sid) return { t: "اختار محل تاني", bg: "#EFECE5", c: "#5B635E" };
+      if (o.status === "accepted") return { t: "جهّزه", bg: "#C2410C", c: "#FFFFFF" };
+      if (o.status === "delivering") return { t: "خرج مع المندوب", bg: "#FFF4EC", c: "#9A3412" };
+      return { t: "اتسلّم", bg: "#DCFCE7", c: "#14532D" };
+    }
+    if (r && r.status === "declined") return { t: "اعتذرت", bg: "#EFECE5", c: "#5B635E" };
+    if (r && r.status === "priced" && o.status === "open") return { t: "مستني العميل", bg: "#FFF4EC", c: "#9A3412" };
+    if (o.status === "cancelled") return { t: "العميل لغاه", bg: "#EFECE5", c: "#5B635E" };
+    if (!isLive(o)) return { t: "الوقت خلص", bg: "#EFECE5", c: "#5B635E" };
+    return null;
+  }
+  function shopOrderRow(o, on) {
+    const st = shopOrderState(o);
+    return `<button class="item" data-act="shopOrder" data-v="${esc(o.id)}" style="${on ? "border:2px solid var(--or)" : ""}">
+      <span class="t"><b>${ar(o.items.length)} طلب · ${esc(o.address.street)}</b><span class="mute">${o.mode === "direct" ? "طالبك انت بالاسم · " : ""}${timeAgo(o.createdAt)}</span></span>
+      ${st ? `<span class="tag" style="background:${st.bg};color:${st.c}">${st.t}</span>` : `<span class="tag" style="background:var(--peach);color:var(--or-d)">باقي ${countdown(o.expiresAt)}</span>`}
+    </button>`;
+  }
+  function shopOrderDetail(o) {
+    const st = shopOrderState(o);
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>أوردر ${esc(o.customerName)}</h2>
+        ${st ? `<span class="tag" style="background:${st.bg};color:${st.c}">${st.t}</span>` : `<b style="font-family:Cairo;font-size:20px;color:var(--or)">باقي ${countdown(o.expiresAt)}</b>`}
+      </div>
+      <p class="mute">${esc(o.address.street)} · جنب ${esc(o.address.landmark)}${o.mode === "direct" ? " · العميل اختارك انت بالاسم" : " · الأوردر راح لـ " + ar(o.shopIds.length) + " محل"}</p>
+      <div class="sep"></div>
+      ${st ? sentSummary(o) : pricingForm(o)}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+    </div>`;
+  }
+
+  function pricingForm(o) {
+    const shop = S.shops.find((s) => s.id === S.sid) || {};
+    const miss = S.miss[o.id] || {};
+    const noCredit = balanceOf(shop) < SHOP_FEE + CUSTOMER_FEE;
+    return `
+      <p style="font-weight:700">اكتب سعر كل طلب</p>
+      ${o.items.map((t, i) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:#FBFAF6;${miss[i] ? "opacity:.55" : ""}">
+          <label for="pr_${o.id}_${i}" style="flex:1;font-size:16px;color:var(--ink);font-weight:500;${miss[i] ? "text-decoration:line-through" : ""}">${esc(t)}</label>
+          <input class="price-in" data-oid="${esc(o.id)}" id="pr_${o.id}_${i}" inputmode="decimal" placeholder="السعر" ${miss[i] ? "disabled" : ""} style="width:90px;text-align:center;font-weight:700">
+          <button type="button" class="chip" style="height:44px;font-size:12px;color:#7C2D12" data-act="miss" data-v="${esc(o.id)}|${i}">${miss[i] ? "موجود" : "مش موجود"}</button>
+        </div>`).join("")}
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;border:1px solid #FBD5BB;background:var(--peach)">
+        <label for="dl_${o.id}" style="flex:1;font-size:16px;color:var(--ink);font-weight:700">مصاريف التوصيل</label>
+        <input class="price-in" data-oid="${esc(o.id)}" id="dl_${o.id}" inputmode="decimal" placeholder="مثلاً ١٠" style="width:90px;text-align:center;font-weight:700">
+        <span style="width:78px;font-size:13px;color:var(--mute)">جنيه</span>
+      </div>
+      <div class="field"><label for="nt_${o.id}">ملاحظة للعميل، لو فيه</label><input id="nt_${o.id}" placeholder="مثلاً: الزيت المتاح كريستال بس"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mute">الإجمالي للعميل من غير رسوم ابعتلي</span><b style="font-family:Cairo;font-size:26px"><span id="total_${o.id}">٠</span> جنيه</b></div>
+      ${noCredit ? `<div class="note">رصيدك خلص، مش هتقدر تسعّر أوردرات جديدة لحد ما تشحن</div>` : ""}
+      <div class="row"><button class="btn" data-act="sendPrice" data-v="${esc(o.id)}" ${S.busy || noCredit ? "disabled" : ""}>ابعت السعر للعميل</button><button class="btn ghost" data-act="decline" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>مش هقدر آخده</button></div>`;
+  }
+  function sentSummary(o) {
+    const r = S.shopResponses[o.id];
+    const items = o.items.map((t, i) => `<p style="font-size:16px;display:flex;justify-content:space-between;gap:8px"><span>${toArabicDigits(i + 1)}. ${esc(t)}</span><b>${r && r.status === "priced" ? (r.prices[i] == null ? `<span class="mute">مش موجود</span>` : ar(r.prices[i]) + " جنيه") : ""}</b></p>`).join("");
+    if (!r || r.status !== "priced") return items;
+    const accepted = TAKEN.indexOf(o.status) >= 0 && o.acceptedShopId === S.sid;
+    return items + `<div class="sep"></div>
+      <p style="display:flex;justify-content:space-between"><span class="mute">التوصيل</span><span>${ar(r.delivery)} جنيه</span></p>
+      <p style="display:flex;justify-content:space-between;font-family:Cairo;font-size:22px;font-weight:800"><span>الإجمالي</span><span>${ar(r.total)} جنيه</span></p>
+      ${r.note ? `<p class="mute">ملاحظتك: ${esc(r.note)}</p>` : ""}
+      ${accepted ? deliveryCard(o) :
+        o.status === "open" ? `<div class="note">السعر وصل للعميل، ومستني يختار</div>` : ""}`;
+  }
+  function deliveryCard(o) {
+    const a = o.address || {};
+    const full = [a.street, a.building && ("عمارة " + a.building), a.floor && ("الدور " + a.floor), a.apt && ("شقة " + a.apt)].filter(Boolean).join("، ");
+    return `<div class="card" style="border:2px solid var(--green);background:#F7FDF9">
+      <h3>${o.status === "delivered" ? "الأوردر اتسلّم" : o.status === "delivering" ? "الأوردر خرج مع المندوب" : "العميل وافق، جهّز الطلب وابعته"}</h3>
+      <p><b>${esc(o.customerName)}</b></p>
+      <p>موبايل: <span dir="ltr">${esc(o.phone)}</span>${o.phone2 ? ` · موبايل تاني: <span dir="ltr">${esc(o.phone2)}</span>` : ""}${o.landline ? ` · أرضي: <span dir="ltr">${esc(o.landline)}</span>` : ""}</p>
+      <p>${esc(addrLine(a))}</p>
+      <p class="mute">جنب ${esc(a.landmark || "")}</p>
+      ${a.buildingDesc ? `<p class="mute">وصف العمارة: ${esc(a.buildingDesc)}</p>` : ""}
+      ${a.note ? `<p class="mute">ملاحظة للطيار: ${esc(a.note)}</p>` : ""}
+      ${a.lat != null || (a.mapLink && /^https?:\/\//i.test(a.mapLink)) ? `<a class="btn ghost small" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(mapsUrl(a))}" target="_blank" rel="noopener">افتح مكان العميل في خرائط جوجل</a>` : `<div class="note">العميل ماحددش مكانه على الخريطة. امشي بالعنوان المكتوب و"جنب إيه"، ولو تهت اتصل بيه</div>`}
+      <p style="display:flex;justify-content:space-between;font-weight:700"><span>هتحصّل من العميل</span><span>${ar(o.acceptedTotal)} جنيه · ${esc(o.payment || "كاش")}</span></p>
+      <p class="mute" style="font-size:13px">منهم ${ar(CUSTOMER_FEE)} جنيه رسوم ابعتلي</p>
+      ${o.status !== "delivered" ? courierAssignBlock(o) : ""}
+      ${shopRateBlock(o)}
+      ${complaintStatusLine(o.id, "shop")}
+      <button class="link" style="align-self:flex-start" data-act="complain" data-v="${esc(o.id)}">عندي مشكلة في الأوردر ده</button>
+      ${o.courierId ? "" : o.status === "accepted" ? `<button class="btn" data-act="deliver" data-v="${esc(o.id)}|delivering" ${S.busy ? "disabled" : ""}>سلّمته للمندوب، خرج</button>` :
+        o.status === "delivering" ? `<button class="btn" style="background:var(--green)" data-act="deliver" data-v="${esc(o.id)}|delivered" ${S.busy ? "disabled" : ""}>اتسلّم وحصّلت الفلوس</button>` : ""}
+    </div>`;
+  }
+  function setDelivery(oid, status) {
+    const patch = { status }; patch[status + "At"] = Date.now();
+    save(async () => { await S.db.doc("orders/" + oid).update(patch); });
+  }
+  function readNum(v) { const n = parseFloat(toLatin(v).replace(/[^\d.]/g, "")); return isNaN(n) ? null : n; }
+  function updateTotal(oid) {
+    const o = S.shopOrders.find((x) => x.id === oid); if (!o) return;
+    const miss = S.miss[oid] || {};
+    let sum = 0;
+    o.items.forEach((_, i) => { if (!miss[i]) { const el = document.getElementById("pr_" + oid + "_" + i); const n = el && readNum(el.value); if (n) sum += n; } });
+    const d = document.getElementById("dl_" + oid); const dn = d && readNum(d.value); if (dn) sum += dn;
+    const t = document.getElementById("total_" + oid); if (t) t.textContent = ar(sum);
+  }
+  function sendPrice(oid) {
+    const o = S.shopOrders.find((x) => x.id === oid); if (!o) return;
+    const miss = S.miss[oid] || {};
+    const prices = [];
+    for (let i = 0; i < o.items.length; i++) {
+      if (miss[i]) { prices.push(null); continue; }
+      const el = document.getElementById("pr_" + oid + "_" + i); const n = el && readNum(el.value);
+      if (!n || n <= 0) return set({ error: "اكتب سعر \"" + o.items[i] + "\" أو علّم عليه مش موجود" });
+      prices.push(n);
+    }
+    if (prices.every((x) => x == null)) return set({ error: "كل الطلبات مش موجودة؟ يبقى دوس مش هقدر آخده" });
+    const d = document.getElementById("dl_" + oid); const delivery = d ? readNum(d.value) : null;
+    if (delivery == null) return set({ error: "اكتب مصاريف التوصيل، ولو مجاني اكتب ٠" });
+    const nt = document.getElementById("nt_" + oid); const note = nt ? nt.value.trim() : "";
+    const subtotal = prices.reduce((a, b) => a + (b || 0), 0);
+    const shop = S.shops.find((s) => s.id === S.sid) || {};
+    save(async () => {
+      await S.db.doc("responses/" + oid + "_" + S.sid).set({
+        orderId: oid, shopId: S.sid, shopName: shop.name || "", shopStreet: shop.street || "", status: "priced",
+        prices, delivery, note, subtotal, total: subtotal + delivery,
+        missing: prices.filter((x) => x == null).length, at: Date.now()
+      });
+    });
+  }
+
+
+  // ================= accounts =================
+  const ROLE_NAME = { customer: "عميل", shop: "محل", courier: "مندوب" };
+  function vLogin() {
+    const role = S.role;
+    const reg = { customer: ["حساب جديد", "signup"], shop: ["سجّل محل جديد", "newShop"], courier: ["سجّل كمندوب حر", "newCourier"] }[role];
+    return header(`<span class="pill">${ROLE_NAME[role]}</span><button class="link" data-act="switchRole">غيّر الدور</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>${role === "shop" ? "ادخل على محلك" : role === "courier" ? "ادخل كمندوب" : "ادخل بحسابك"}</h1>
+      <p class="mute">${role === "courier" ? "لو المحل ضافك، ادخل برقمك والباسوورد اللي المحل قالهولك" : "برقم الموبايل والباسوورد، من أي موبايل أو لابتوب"}</p>
+      <div class="field"><label for="lphone">رقم الموبايل</label><input id="lphone" name="lphone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx" autocomplete="username"></div>
+      <div class="field"><label for="lpw">الباسوورد</label><input id="lpw" name="lpw" type="password" autocomplete="current-password"></div>
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>دخول</button>
+      <button type="button" class="btn ghost" data-act="view" data-v="${reg[1]}">${reg[0]}</button>
+      <p class="mute" style="font-size:12px">لو اتسجّلت قبل ما نعمل الباسوورد، ادخل برقمك واكتب أي باسوورد جديد، وهيتحفظ لحسابك</p>
+    </form></main>`;
+  }
+  function vPickMine() {
+    const list = (S.loginChoices || []).map((id) => S.shops.find((x) => x.id === id)).filter(Boolean);
+    return header(`<button class="link" data-act="logout">رجوع</button>`) + `<main>
+      <h1>عندك أكتر من محل، اختار</h1>
+      ${list.map((x) => `<button class="item" data-act="selectShop" data-v="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><span class="mute">${esc(x.category)} · ${esc(x.area || x.street || "")}</span></span></button>`).join("")}
+      <button class="btn ghost" data-act="view" data-v="newShop">سجّل محل تاني</button>
+    </main>`;
+  }
+  function submitLogin(root) {
+    const role = S.role, coll = ROLE_COLL[role];
+    const phone = cleanPhone((root.querySelector('[name="lphone"]') || {}).value || "");
+    const pw = (root.querySelector('[name="lpw"]') || {}).value || "";
+    if (!validPhone(phone)) return set({ error: "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١" });
+    if (!pw) return set({ error: "اكتب الباسوورد" });
+    save(async () => {
+      const list = await findByPhone(coll, phone);
+      if (!list.length) { S.error = "الرقم ده مش متسجّل ك" + ROLE_NAME[role]; return; }
+      const ok = [], legacy = [];
+      for (const x of list) {
+        if (!x.passHash) legacy.push(x);
+        else if (await hashPass(pw, x.passSalt) === x.passHash) ok.push(x);
+      }
+      if (!ok.length && legacy.length) {
+        const pe = passError(pw); if (pe) { S.error = pe; return; }
+        for (const x of legacy) { await S.db.doc(coll + "/" + x.id).update(await makePass(pw)); ok.push(x); }
+      }
+      if (!ok.length) { S.error = "الباسوورد غلط"; return; }
+      const active = ok.filter((x) => !x.blocked);
+      if (!active.length) { S.error = "الحساب ده موقوف. كلّم خدمة عملاء ابعتلي"; return; }
+      if (role === "shop" && active.length > 1) { S.loginChoices = active.map((x) => x.id); S.view = "pickMine"; return; }
+      loginAs(role, active[0].id);
+    });
+  }
+  function loginAs(role, id) {
+    S.view = null; S.form = {}; S.flash = "";
+    if (role === "customer") { store.set("ab_cid", id); S.cid = id; S.pendingCid = id; watchCustomer(); }
+    else if (role === "shop") { store.set("ab_sid", id); S.sid = id; S.pendingSid = id; }
+    else { store.set("ab_kid", id); S.kid = id; S.pendingKid = id; watchedKid = null; }
+  }
+  function logout() {
+    const role = S.role;
+    if (role === "customer") { logoutCustomer(); return; }
+    if (role === "shop") { store.set("ab_sid", null); set({ sid: null, view: null, flash: "", error: "", shopOrderId: null }); return; }
+    store.set("ab_kid", null); watchedKid = null; set({ kid: null, view: null, flash: "", error: "" });
+  }
+  function vBlocked() {
+    return header(`<button class="link" data-act="logout">خروج</button>`) + `<main><div class="center"><h2>الحساب ده موقوف</h2><p class="mute">كلّم خدمة عملاء ابعتلي علشان تعرف السبب</p></div></main>`;
+  }
+  function termsOverlay() {
+    return `<div style="position:fixed;inset:0;background:rgba(22,33,28,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center">
+      <div style="background:#fff;max-width:640px;width:100%;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px 28px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2>شروط الاستخدام وسياسة الخصوصية</h2><button class="link" data-act="hideTerms">قفل</button></div>
+        ${TERMS_HTML}
+        <button class="btn" data-act="hideTerms">تمام</button>
+      </div></div>`;
+  }
+
+  // ================= ratings & complaints =================
+  const CUST_REASONS = [["price", "المحل غيّر السعر", "shop"], ["missing", "حاجة ناقصة أو غلط", "shop"], ["notArrived", "الطلب ماوصلش", "courier"], ["courier", "المندوب اتأخر أو اتعامل وحش", "courier"], ["other", "حاجة تانية", "shop"]];
+  const SHOP_REASONS = [["noAnswer", "العميل مش بيرد أو مش موجود", "customer"], ["refused", "العميل رفض يستلم", "customer"], ["money", "المندوب ماسلّمش الفلوس", "courier"], ["other", "حاجة تانية", "customer"]];
+  function ratingOf(id) { const r = S.ratingAgg[id]; return r && r.count ? { avg: r.sum / r.count, count: r.count } : null; }
+  function ratingBadge(id) { const r = ratingOf(id); return r ? `<span class="tag" style="background:#FEF3C7;color:#78350F">★ ${toArabicDigits(r.avg.toFixed(1))} (${ar(r.count)})</span>` : ""; }
+  const ratingText = (id) => { const r = ratingOf(id); return r ? " · ★ " + toArabicDigits(r.avg.toFixed(1)) : ""; };
+  function starsInput(key) {
+    const v = S.stars[key] || 0;
+    return `<div style="display:flex;gap:4px;direction:ltr;justify-content:flex-end">${[1, 2, 3, 4, 5].map((n) => `<button type="button" aria-label="${n} من ٥" data-act="star" data-v="${key}|${n}" style="width:44px;height:44px;border:0;background:none;font-size:30px;cursor:pointer;color:${n <= v ? "#F59E0B" : "#D6D3CB"}">★</button>`).join("")}</div>`;
+  }
+  function myRatingsFor(oid, from) { return S.ratingsList.filter((r) => r.orderId === oid && r.from === from); }
+  function customerRateBlock(o) {
+    if (o.status !== "delivered") return "";
+    const done = myRatingsFor(o.id, "customer");
+    if (done.length) return `<div class="ok">شكراً، تقييمك اتسجّل</div>`;
+    return `<div class="card"><h3>قيّم الطلب</h3>
+      <p class="mute">المحل: ${esc(o.acceptedShopName)}</p>${starsInput("s_" + o.id)}
+      ${o.courierId ? `<p class="mute">المندوب: ${esc(o.courierName)}</p>${starsInput("k_" + o.id)}` : ""}
+      <div class="field"><label for="rc_${o.id}">تعليق، لو حابب</label><input id="rc_${o.id}"></div>
+      <button class="btn small" data-act="rateCustomer" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>ابعت التقييم</button></div>`;
+  }
+  function shopRateBlock(o) {
+    if (o.status !== "delivered" || !o.courierId) return "";
+    if (myRatingsFor(o.id, "shop").length) return `<p class="mute" style="font-size:13px">قيّمت المندوب</p>`;
+    return `<div class="card" style="padding:12px"><h3>قيّم المندوب ${esc(o.courierName)}</h3>${starsInput("ks_" + o.id)}
+      <button class="btn small" data-act="rateShop" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>ابعت التقييم</button></div>`;
+  }
+  function rateCustomer(oid) {
+    const o = S.myOrders.find((x) => x.id === oid); if (!o) return;
+    const sv = S.stars["s_" + oid], kv = S.stars["k_" + oid];
+    if (!sv) return set({ error: "اختار عدد النجوم للمحل" });
+    if (o.courierId && !kv) return set({ error: "اختار عدد النجوم للمندوب" });
+    const cm = ((document.getElementById("rc_" + oid) || {}).value || "").trim();
+    save(async () => {
+      await S.db.doc("ratings/" + oid + "_customer_shop").set({ orderId: oid, from: "customer", fromId: S.cid, toType: "shop", toId: o.acceptedShopId, stars: sv, comment: cm, at: Date.now() });
+      if (o.courierId) await S.db.doc("ratings/" + oid + "_customer_courier").set({ orderId: oid, from: "customer", fromId: S.cid, toType: "courier", toId: o.courierId, stars: kv, comment: cm, at: Date.now() });
+    });
+  }
+  function rateShop(oid) {
+    const o = S.shopOrders.find((x) => x.id === oid); if (!o) return;
+    const kv = S.stars["ks_" + oid]; if (!kv) return set({ error: "اختار عدد النجوم للمندوب" });
+    save(async () => { await S.db.doc("ratings/" + oid + "_shop_courier").set({ orderId: oid, from: "shop", fromId: S.sid, toType: "courier", toId: o.courierId, stars: kv, comment: "", at: Date.now() }); });
+  }
+  function complaintsFor(oid, fromRole) { return S.complaints.filter((c) => c.orderId === oid && c.fromRole === fromRole); }
+  function complaintStatusLine(oid, fromRole) {
+    const list = complaintsFor(oid, fromRole); if (!list.length) return "";
+    return list.map((c) => `<div class="${c.status === "resolved" ? "ok" : "note"}">${c.status === "resolved" ? "شكوتك اتحلّت" + (c.adminNote ? ": " + esc(c.adminNote) : "") : "شكوتك \"" + esc(c.reasonText) + "\" اتسجّلت، وهنتابعها"}</div>`).join("");
+  }
+  function vComplaint() {
+    const fromRole = S.role, oid = S.complaintOrder;
+    const reasons = fromRole === "customer" ? CUST_REASONS : SHOP_REASONS;
+    return header(`<button class="link" data-act="closeComplaint">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>عندك مشكلة في الأوردر ده؟</h1>
+      <div class="chips">${reasons.map(([k, t]) => `<button type="button" class="chip ${S.form.reason === k ? "on" : ""}" data-act="reason" data-v="${k}">${t}</button>`).join("")}</div>
+      <div class="field"><label for="ctext">احكيلنا حصل إيه</label><textarea id="ctext" name="ctext" rows="4"></textarea></div>
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>ابعت الشكوى</button>
+      <p class="mute" style="font-size:13px">الشكوى بتوصل لإدارة ابعتلي، وهنكلّم الطرفين ونرد عليك</p>
+    </form></main>`;
+  }
+  function submitComplaint(root) {
+    const fromRole = S.role, oid = S.complaintOrder;
+    const reasons = fromRole === "customer" ? CUST_REASONS : SHOP_REASONS;
+    const r = reasons.find((x) => x[0] === S.form.reason);
+    if (!r) return set({ error: "اختار المشكلة" });
+    const text = ((root.querySelector('[name="ctext"]') || {}).value || "").trim();
+    const o = (fromRole === "customer" ? S.myOrders : S.shopOrders).find((x) => x.id === oid) || {};
+    const against = r[2] === "courier" && !o.courierId ? (fromRole === "customer" ? "shop" : "customer") : r[2];
+    const againstId = against === "shop" ? o.acceptedShopId : against === "courier" ? o.courierId : o.customerId;
+    const againstName = against === "shop" ? o.acceptedShopName : against === "courier" ? o.courierName : o.customerName;
+    const fromName = fromRole === "customer" ? (S.customer || {}).name : (S.shops.find((x) => x.id === S.sid) || {}).name;
+    save(async () => {
+      await S.db.doc("complaints/" + newId()).set({ orderId: oid, fromRole, fromId: fromRole === "customer" ? S.cid : S.sid, fromName: fromName || "", against, againstId: againstId || "", againstName: againstName || "", reason: r[0], reasonText: r[1], text, status: "open", at: Date.now() });
+      S.form = {}; S.view = S.complaintBack; S.flash = "الشكوى اتبعتت لإدارة ابعتلي";
+    });
+  }
+
+  // ================= top-up requests =================
+  const TOPUP_METHODS = ["إنستاباي", "فوري", "مندوب ابعتلي"];
+  function topupBlock(shop) {
+    const mine = S.topups.filter((t) => t.shopId === shop.id).sort((a, b) => b.at - a.at);
+    const pending = mine.filter((t) => t.status === "pending");
+    const amt = S.form.topAmt || 100, method = S.form.topMethod || TOPUP_METHODS[0];
+    return `<details ${S.form.topOpen ? "open" : ""} style="border-top:1px solid var(--line);padding-top:10px">
+      <summary style="cursor:pointer;font-weight:700">اشحن رصيد${pending.length ? ` <span class="tag" style="background:var(--peach);color:var(--or-d)">${ar(pending.length)} طلب مستني التأكيد</span>` : ""}</summary>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+        <div class="chips">${[50, 100, 200, 500].map((n) => `<button class="chip ${n === amt ? "on" : ""}" data-act="topAmt" data-v="${n}">${ar(n)} جنيه</button>`).join("")}</div>
+        <div class="chips">${TOPUP_METHODS.map((m) => `<button class="chip ${m === method ? "on" : ""}" data-act="topMethod" data-v="${esc(m)}">${esc(m)}</button>`).join("")}</div>
+        <p class="mute" style="font-size:13px">${method === "إنستاباي" ? "حوّل المبلغ على حساب ابعتلي في إنستاباي، واكتب رقم العملية تحت" : method === "فوري" ? "ادفع المبلغ في أي ماكينة فوري، واكتب الرقم المرجعي تحت" : "مندوب ابعتلي هيعدّي عليك ياخد المبلغ كاش"}</p>
+        ${method !== "مندوب ابعتلي" ? `<div class="field"><label for="topref">رقم العملية</label><input id="topref" dir="ltr" style="text-align:right"></div>` : ""}
+        <button class="btn small" data-act="topupReq" ${S.busy ? "disabled" : ""}>اطلب الشحن</button>
+        ${mine.slice(0, 5).map((t) => `<p class="mute" style="font-size:13px;display:flex;justify-content:space-between"><span>${ar(t.amount)} جنيه · ${esc(t.method)}${t.ref ? " · " + esc(t.ref) : ""}</span><span style="color:${t.status === "confirmed" ? "#14532D" : t.status === "rejected" ? "#B91C1C" : "#9A3412"}">${t.status === "confirmed" ? "اتشحن" : t.status === "rejected" ? "اترفض" : "مستني التأكيد"}</span></p>`).join("")}
+      </div></details>`;
+  }
+  function requestTopup() {
+    const amt = S.form.topAmt || 100, method = S.form.topMethod || TOPUP_METHODS[0];
+    const ref = ((document.getElementById("topref") || {}).value || "").trim();
+    if (method !== "مندوب ابعتلي" && !ref) return set({ error: "اكتب رقم العملية علشان نتأكد من التحويل", form: Object.assign({}, S.form, { topOpen: true }) });
+    const shop = S.shops.find((x) => x.id === S.sid) || {};
+    save(async () => {
+      await S.db.doc("topups/" + newId()).set({ shopId: S.sid, shopName: shop.name || "", amount: amt, method, ref, status: "pending", at: Date.now() });
+      S.flash = "طلب الشحن اتبعت، والرصيد هينزل أول ما الإدارة تأكد";
+    });
+  }
+
+  // ================= admin =================
+  function watchAdmin() {
+    if (S.adminWatching || !S.db) return;
+    S.adminWatching = true;
+    S.db.collection("orders").orderBy("createdAt", "desc").limit(300).onSnapshot((snap) => { S.allOrders = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); render(); }, () => {});
+    S.db.collection("customers").onSnapshot((snap) => { S.allCustomers = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); render(); }, () => {});
+  }
+  const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  function adminStat(label, value, sub) { return `<div class="card" style="padding:12px;flex:1;min-width:150px"><span class="mute">${label}</span><b style="font-family:Cairo;font-size:26px">${value}</b>${sub ? `<span class="mute" style="font-size:12px">${sub}</span>` : ""}</div>`; }
+  function blockBtn(coll, x) { return `<button class="chip" style="height:36px;font-size:12px;${x.blocked ? "background:#FEE2E2;color:#991B1B;border-color:#FCA5A5" : ""}" data-act="adminBlock" data-v="${coll}|${esc(x.id)}">${x.blocked ? "موقوف · فكّ" : "إيقاف"}</button>`; }
+  const ADMIN_TABS = [["today", "النهارده"], ["topups", "الشحن"], ["complaints", "الشكاوى"], ["shops", "المحلات"], ["customers", "العملاء"], ["couriers", "المندوبين"], ["orders", "الأوردرات"]];
+  function vAdmin() {
+    watchAdmin();
+    const tab = S.adminTab || "today";
+    const pendingTop = S.topups.filter((t) => t.status === "pending");
+    const openComp = S.complaints.filter((c) => c.status === "open");
+    const badge = { topups: pendingTop.length, complaints: openComp.length };
+    const tabs = `<div class="chips">${ADMIN_TABS.map(([k, t]) => `<button class="chip ${k === tab ? "on" : ""}" data-act="adminTab" data-v="${k}">${t}${badge[k] ? ` <span style="display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;margin-right:4px;background:var(--or);color:#fff">${ar(badge[k])}</span>` : ""}</button>`).join("")}</div>`;
+    let body = "";
+    const t0 = startOfToday();
+    if (tab === "today") {
+      const oToday = S.allOrders.filter((o) => o.createdAt >= t0);
+      const acc = oToday.filter((o) => TAKEN.indexOf(o.status) >= 0), del = oToday.filter((o) => o.status === "delivered");
+      const rev = S.ledgerList.filter((l) => l.at >= t0).reduce((x, l) => x + (l.amount || 0), 0);
+      const revAll = S.ledgerList.reduce((x, l) => x + (l.amount || 0), 0);
+      body = `<div style="display:flex;flex-wrap:wrap;gap:10px">
+        ${adminStat("أوردرات النهارده", ar(oToday.length), "اتقبل " + ar(acc.length) + " · اتسلّم " + ar(del.length))}
+        ${adminStat("دخل ابعتلي النهارده", ar(rev) + " جنيه", "من أول التشغيل: " + ar(revAll) + " جنيه")}
+        ${adminStat("المحلات", ar(S.shops.length), "مفتوح دلوقتي " + ar(S.shops.filter((x) => x.open && !x.blocked).length))}
+        ${adminStat("العملاء", ar(S.allCustomers.length), "جداد النهارده " + ar(S.allCustomers.filter((x) => x.createdAt >= t0).length))}
+        ${adminStat("المندوبين", ar(S.couriers.length), "متاح دلوقتي " + ar(S.couriers.filter((x) => x.online).length))}
+        ${adminStat("محتاج منك", ar(pendingTop.length + openComp.length), ar(pendingTop.length) + " شحن · " + ar(openComp.length) + " شكوى")}
+      </div>`;
+    } else if (tab === "topups") {
+      const list = S.topups.slice().sort((a, b) => (a.status === "pending" ? -1 : 0) - (b.status === "pending" ? -1 : 0) || b.at - a.at);
+      body = list.length ? list.map((t) => `<div class="card" style="padding:12px;gap:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(t.shopName || shopById(t.shopId).name || "")}</b><b style="font-family:Cairo;font-size:20px">${ar(t.amount)} جنيه</b></div>
+        <span class="mute">${esc(t.method)}${t.ref ? " · رقم العملية: " + esc(t.ref) : ""} · ${timeAgo(t.at)}</span>
+        ${t.status === "pending" ? `<div class="row"><button class="btn small" style="background:var(--green)" data-act="topOk" data-v="${esc(t.id)}" ${S.busy ? "disabled" : ""}>اتأكدت، اشحن</button><button class="btn ghost small" data-act="topNo" data-v="${esc(t.id)}" ${S.busy ? "disabled" : ""}>ارفض</button></div>` :
+          `<span class="tag" style="align-self:flex-start;${t.status === "confirmed" ? "background:var(--green-l);color:#14532D" : "background:#FEE2E2;color:#991B1B"}">${t.status === "confirmed" ? "اتشحن" : t.status === "rejected" ? "اترفض" : "اتشحن"}</span>`}
+      </div>`).join("") : `<div class="note">مفيش طلبات شحن</div>`;
+    } else if (tab === "complaints") {
+      const list = S.complaints.slice().sort((a, b) => (a.status === "open" ? -1 : 0) - (b.status === "open" ? -1 : 0) || b.at - a.at);
+      body = list.length ? list.map((c) => `<div class="card" style="padding:12px;gap:6px;${c.status === "open" ? "border-color:#FBD5BB" : ""}">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(c.reasonText)}</b><span class="tag" style="${c.status === "open" ? "background:var(--peach);color:var(--or-d)" : "background:var(--green-l);color:#14532D"}">${c.status === "open" ? "مفتوحة" : "اتحلّت"}</span></div>
+        <span class="mute">من ${c.fromRole === "customer" ? "العميل" : "المحل"} ${esc(c.fromName)} · ضد ${{ shop: "المحل", courier: "المندوب", customer: "العميل" }[c.against] || ""} ${esc(c.againstName)} · ${timeAgo(c.at)}</span>
+        ${c.text ? `<p>${esc(c.text)}</p>` : ""}
+        ${c.status === "open" ? `<div class="field"><label for="an_${esc(c.id)}">ردّك أو اللي اتعمل</label><input id="an_${esc(c.id)}"></div><button class="btn small" data-act="resolve" data-v="${esc(c.id)}" ${S.busy ? "disabled" : ""}>اتحلّت</button>` : c.adminNote ? `<p class="mute">الرد: ${esc(c.adminNote)}</p>` : ""}
+      </div>`).join("") : `<div class="note">مفيش شكاوى</div>`;
+    } else if (tab === "shops") {
+      body = S.shops.map((x) => `<div class="item" style="cursor:default;flex-wrap:wrap"><span class="t"><b>${esc(x.name)} ${ratingBadge(x.id)}</b><span class="mute">${esc(x.category)} · ${esc(x.area || x.street || "")} · <span dir="ltr">${esc(x.phone)}</span> · رصيد ${ar(balanceOf(x))} جنيه · ${x.open ? "مفتوح" : "مقفول"}${x.lat == null ? " · مكانه مش متحدد" : ""}</span></span>${blockBtn("shops", x)}</div>`).join("") || `<div class="note">مفيش محلات</div>`;
+    } else if (tab === "customers") {
+      body = S.allCustomers.map((x) => { const n = S.allOrders.filter((o) => o.customerId === x.id).length; const a = (x.addresses || [])[x.defaultAddress || 0] || {};
+        return `<div class="item" style="cursor:default"><span class="t"><b>${esc(x.name)}</b><span class="mute"><span dir="ltr">${esc(x.phone)}</span> · ${esc(a.area || a.street || "")} · ${ar(n)} أوردر</span></span>${blockBtn("customers", x)}</div>`; }).join("") || `<div class="note">مفيش عملاء</div>`;
+    } else if (tab === "couriers") {
+      body = S.couriers.map((x) => { const n = S.allOrders.filter((o) => o.courierId === x.id && o.status === "delivered").length;
+        return `<div class="item" style="cursor:default"><span class="t"><b>${esc(x.name)} ${ratingBadge(x.id)}</b><span class="mute">${x.ownerShopId ? "تابع لـ " + esc(x.ownerShopName) : "حر · " + esc(x.area || "")} · <span dir="ltr">${esc(x.phone)}</span> · ${esc(x.vehicle || "")} · وصّل ${ar(n)} · ${x.online ? "متاح" : "مش متاح"}</span></span>${blockBtn("couriers", x)}</div>`; }).join("") || `<div class="note">مفيش مندوبين</div>`;
+    } else {
+      body = S.allOrders.slice(0, 60).map((o) => { const st = orderStatus(o);
+        return `<div class="item" style="cursor:default"><span class="t"><b>${esc(o.customerName)} · ${esc(o.category)} · ${ar(o.items.length)} طلب</b><span class="mute">${timeAgo(o.createdAt)}${o.acceptedShopName ? " · " + esc(o.acceptedShopName) + " · " + ar(o.acceptedTotal) + " جنيه" : ""}${o.courierName ? " · مندوب " + esc(o.courierName) : ""}</span></span><span class="tag" style="background:${st.bg};color:${st.c}">${st.t}</span></div>`; }).join("") || `<div class="note">مفيش أوردرات</div>`;
+    }
+    return header(`<span class="pill">الإدارة</span><button class="link" data-act="switchRole">غيّر الدور</button>`) + `<main>
+      ${S.flash ? `<div class="ok">${esc(S.flash)}</div>` : ""}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <h1>لوحة تحكم ابعتلي</h1>${tabs}${body}</main>`;
+  }
+  function adminBlock(coll, id) {
+    const list = coll === "shops" ? S.shops : coll === "couriers" ? S.couriers : S.allCustomers;
+    const x = list.find((y) => y.id === id); if (!x) return;
+    save(async () => { await S.db.doc(coll + "/" + id).update({ blocked: !x.blocked, online: coll === "couriers" ? false : x.online }); });
+  }
+  function confirmTopup(id, ok) {
+    const t = S.topups.find((x) => x.id === id); if (!t || t.status !== "pending") return;
+    const shop = S.shops.find((x) => x.id === t.shopId);
+    save(async () => {
+      if (ok && shop) await S.db.doc("shops/" + shop.id).update({ credit: (shop.credit || 0) + t.amount });
+      await S.db.doc("topups/" + id).update({ status: ok ? "confirmed" : "rejected", doneAt: Date.now() });
+      S.flash = ok ? "اتشحن " + ar(t.amount) + " جنيه لـ " + (shop ? shop.name : "") : "طلب الشحن اترفض";
+    });
+  }
+  function resolveComplaint(id) {
+    const note = ((document.getElementById("an_" + id) || {}).value || "").trim();
+    save(async () => { await S.db.doc("complaints/" + id).update({ status: "resolved", adminNote: note, resolvedAt: Date.now() }); });
+  }
+
+  // ================= couriers =================
+  function watchCourierOrders() {
+    if (!S.db || !S.kid || watchedKid === S.kid) return;
+    if (unsubKOrders) unsubKOrders(); if (unsubKMine) unsubKMine();
+    watchedKid = S.kid; S.kOrders = []; S.kMine = [];
+    unsubKOrders = S.db.collection("orders").where("status", "==", "accepted").onSnapshot((snap) => {
+      S.kOrders = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); render();
+    }, () => {});
+    unsubKMine = S.db.collection("orders").where("courierId", "==", S.kid).onSnapshot((snap) => {
+      S.kMine = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => (b.courierAt || 0) - (a.courierAt || 0)); render();
+    }, () => {});
+  }
+  const shopById = (id) => S.shops.find((s) => s.id === id) || {};
+  const courierById = (id) => S.couriers.find((k) => k.id === id) || null;
+  function courierDistToShop(k, shop) {
+    if (k.lat != null && shop.lat != null) return distM(k, shop);
+    return null;
+  }
+  function courierNearShop(k, shop) {
+    const d = courierDistToShop(k, shop);
+    if (d != null) return d <= RADIUS_M;
+    return !!(k.area && shop.area && areaMatch(k.area, shop.area));
+  }
+  // online couriers a shop can use: its own + free ones within 1 km
+  function onlineCouriersFor(shop) {
+    return S.couriers.filter((k) => k.online && !k.blocked && (k.ownerShopId === shop.id || (!k.ownerShopId && courierNearShop(k, shop))))
+      .map((k) => Object.assign({}, k, { dist: courierDistToShop(k, shop) }))
+      .sort((a, b) => (a.ownerShopId === shop.id ? -1 : 0) - (b.ownerShopId === shop.id ? -1 : 0) || ((a.dist == null ? 1e9 : a.dist) - (b.dist == null ? 1e9 : b.dist)));
+  }
+  function readCourierForm(root) {
+    const g = (n) => ((root.querySelector('[name="' + n + '"]') || {}).value || "").trim();
+    return { name: g("kname"), phone: g("kphone"), area: g("karea"), mapLink: g("kmap") };
+  }
+  function submitCourier(root, ownerShop) {
+    const f = readCourierForm(root);
+    const vehicle = S.form.vehicle || VEHICLES[0];
+    if (!f.name) return set({ error: "اكتب اسم المندوب" });
+    if (!validPhone(f.phone)) return set({ error: "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١" });
+    if (!ownerShop && !f.area) return set({ error: "اكتب المنطقة اللي هتشتغل فيها" });
+    if (f.mapLink && !parseCoords(f.mapLink)) return set({ error: "حط الرقمين بتوع مكانك من خرائط جوجل، زي 30.0444, 31.2357" });
+    const kpw = (root.querySelector('[name="password"]') || {}).value || "";
+    const kpwe = passError(kpw); if (kpwe) return set({ error: ownerShop ? "اعمل باسوورد للمندوب، ٤ حروف أو أرقام على الأقل، وقولهوله" : kpwe });
+    if (!ownerShop && !(root.querySelector('[name="terms"]') || {}).checked) return set({ error: "لازم توافق على الشروط وسياسة الخصوصية" });
+    const c = parseCoords(f.mapLink) || (ownerShop ? { lat: ownerShop.lat == null ? null : ownerShop.lat, lng: ownerShop.lng == null ? null : ownerShop.lng } : { lat: null, lng: null });
+    const kid = newId();
+    save(async () => {
+      if ((await findByPhone("couriers", cleanPhone(f.phone))).length) { S.error = "الرقم ده متسجّل كمندوب قبل كده"; return; }
+      const kpass = await makePass(kpw);
+      await S.db.doc("couriers/" + kid).set({
+        passSalt: kpass.passSalt, passHash: kpass.passHash, termsAt: ownerShop ? null : Date.now(),
+        name: f.name, phone: cleanPhone(f.phone), vehicle, area: ownerShop ? (ownerShop.area || "") : f.area, mapLink: f.mapLink,
+        lat: c.lat, lng: c.lng, online: false, createdAt: Date.now(),
+        ownerShopId: ownerShop ? ownerShop.id : null, ownerShopName: ownerShop ? ownerShop.name : ""
+      });
+      S.form = {};
+      if (ownerShop) { S.view = "myCouriers"; S.flash = f.name + " اتضاف لمندوبين المحل. يفتح التطبيق على موبايله، ويختار \"أنا مندوب\"، ويدخل برقمه والباسوورد اللي عملته"; }
+      else { store.set("ab_kid", kid); S.kid = kid; S.pendingKid = kid; watchedKid = null; S.view = null; S.flash = "أهلاً " + f.name + "، دوس متاح علشان توصلك الأوردرات"; }
+    });
+  }
+  function toggleOnline() {
+    const k = courierById(S.kid); if (!k) return;
+    save(async () => { await S.db.doc("couriers/" + S.kid).update({ online: !k.online }); });
+  }
+  function requestCourier(oid, kid) {
+    const k = courierById(kid); if (!k) return;
+    save(async () => {
+      await S.db.doc("orders/" + oid).update({ courierRequestId: kid, courierRequestName: k.name, courierOpen: false, courierPay: k.ownerShopId ? "own" : "collect", courierRequestAt: Date.now() });
+    });
+  }
+  function requestAnyCourier(oid) {
+    save(async () => { await S.db.doc("orders/" + oid).update({ courierOpen: true, courierRequestId: null, courierRequestName: "", courierPay: "collect", courierRequestAt: Date.now() }); });
+  }
+  function cancelCourierRequest(oid) {
+    save(async () => { await S.db.doc("orders/" + oid).update({ courierOpen: false, courierRequestId: null, courierRequestName: "" }); });
+  }
+  function courierAccept(oid) {
+    const k = courierById(S.kid); if (!k) return;
+    save(async () => {
+      const snap = await S.db.doc("orders/" + oid).get();
+      const o = snap.exists ? snap.data() : null;
+      if (!o || o.courierId || o.status !== "accepted") { S.error = "الأوردر ده اتاخد خلاص"; return; }
+      await S.db.doc("orders/" + oid).update({ courierId: S.kid, courierName: k.name, courierPhone: k.phone, courierVehicle: k.vehicle, courierAt: Date.now(), courierOpen: false, courierRequestId: null });
+    });
+  }
+  function courierDecline(oid) {
+    save(async () => { await S.db.doc("orders/" + oid).update({ courierRequestId: null, courierRequestName: "", courierDeclinedBy: S.kid }); });
+  }
+
+  function vCourierPick() {
+    const list = S.couriers;
+    return header(`<span class="pill">مندوب</span><button class="link" data-act="switchRole">غيّر الدور</button>`) + `<main>
+      <h1>انت مين؟</h1>
+      <p class="mute">لو المحل ضافك كمندوب تابع له، اختار اسمك. ولو انت مندوب حر، سجّل نفسك.</p>
+      ${!S.couriersLoaded ? `<p class="mute">جاري التحميل…</p>` : list.length ? list.map((k) => `<button class="item" data-act="pickCourier" data-v="${esc(k.id)}">
+        <span class="t"><b>${esc(k.name)}</b><span class="mute">${k.ownerShopId ? "تابع لـ " + esc(k.ownerShopName) : "مندوب حر · " + esc(k.area || "")} · ${esc(k.vehicle || "")}</span></span>
+        <span class="tag">${k.online ? "متاح" : "مش متاح"}</span></button>`).join("") : `<div class="note">لسه مفيش مندوبين متسجلين</div>`}
+      <button class="btn" data-act="view" data-v="newCourier">سجّل كمندوب حر</button>
+    </main>`;
+  }
+  function courierFormFields(forShop) {
+    const v = S.form.vehicle || VEHICLES[0];
+    return `<div class="field"><label for="kname">الاسم</label><input id="kname" name="kname"></div>
+      <div class="field"><label for="kphone">رقم الموبايل</label><input id="kphone" name="kphone" inputmode="tel" dir="ltr" style="text-align:right" placeholder="01xxxxxxxxx"></div>
+      ${passField(forShop ? "kpw_s" : "kpw")}
+      <div class="field"><label>بيوصّل بإيه؟</label><div class="chips">${VEHICLES.map((x) => `<button type="button" class="chip ${x === v ? "on" : ""}" data-act="vehicle" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>
+      ${forShop ? "" : `<div class="field"><label for="karea">المنطقة اللي هتشتغل فيها</label><input id="karea" name="karea" placeholder="مثلاً: الدقي"></div>
+      <div class="field"><label for="kmap">مكانك على الخريطة: الرقمين من خرائط جوجل</label><input id="kmap" name="kmap" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357">
+        <span class="mute" style="font-size:12px">هتوصلك أوردرات المحلات اللي في دايرة ١ كيلو حواليك</span></div>
+      ${termsField()}`}`;
+  }
+  function vNewCourier() {
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main><form class="card" id="f" novalidate>
+      <h1>سجّل كمندوب حر</h1>
+      <p class="mute">أي حد عنده عجلة أو موتوسيكل يقدر يوصّل أوردرات المحلات اللي حواليه، وياخد مصاريف التوصيل</p>
+      ${courierFormFields(false)}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>سجّلني</button>
+    </form></main>`;
+  }
+  function moneyLines(o) {
+    const del = o.acceptedDelivery || 0, total = o.acceptedTotal || 0;
+    return { total, del, toShop: total - del };
+  }
+  function courierJobCard(o, mode) {
+    const shop = shopById(o.acceptedShopId), a = o.address || {}, m = moneyLines(o);
+    const pay = o.courierPay === "own" ? "انت تابع للمحل، سلّم الفلوس للمحل زي ما متفقين" :
+      "مش هتدفع أي حاجة. استلم الطلب، وحصّل " + ar(m.total) + " جنيه من العميل، ورجّع للمحل " + ar(m.toShop) + " جنيه، والـ " + ar(m.del) + " جنيه التوصيل ليك";
+    const shopMap = shop.lat != null ? `<a class="btn ghost small" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(mapsUrl(shop))}" target="_blank" rel="noopener">مكان المحل على الخريطة</a>` : "";
+    const custMap = a.lat != null ? `<a class="btn ghost small" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(mapsUrl(a))}" target="_blank" rel="noopener">مكان العميل على الخريطة</a>` : `<p class="mute" style="font-size:13px">العميل ماحددش مكانه على الخريطة، امشي بالعنوان و"جنب إيه"</p>`;
+    const dShop = courierById(S.kid) && shop.lat != null && courierById(S.kid).lat != null ? fmtDist(distM(courierById(S.kid), shop)) : "";
+    return `<div class="card" style="${mode === "mine" ? "border:2px solid var(--green)" : ""}">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>${esc(shop.name || o.acceptedShopName)}</h2><b style="font-family:Cairo;font-size:20px;color:var(--green)">تكسب ${ar(m.del)} جنيه</b></div>
+      <p class="mute">استلام من: ${esc([shop.area, shop.street, shop.building && ("رقم " + shop.building)].filter(Boolean).join("، "))}${shop.landmark ? " · جنب " + esc(shop.landmark) : ""}${dShop ? " · على بعد " + dShop + " منك" : ""}</p>
+      <p class="mute">توصيل لـ: ${esc(a.area || a.street || "")} · ${ar(o.items.length)} طلب</p>
+      ${mode === "mine" ? `<div class="sep"></div>
+        <h3>١. استلم من المحل</h3>
+        <p>تليفون المحل: <span dir="ltr">${esc(shop.phone || "")}</span></p>${shopMap}
+        <div class="note" style="font-size:13px">${pay}</div>
+        <h3>٢. سلّم للعميل</h3>
+        <p><b>${esc(o.customerName)}</b> · <span dir="ltr">${esc(o.phone)}</span>${o.phone2 ? ` · <span dir="ltr">${esc(o.phone2)}</span>` : ""}${o.landline ? ` · أرضي <span dir="ltr">${esc(o.landline)}</span>` : ""}</p>
+        <p>${esc(addrLine(a))}</p>
+        <p class="mute">جنب ${esc(a.landmark || "")}${a.buildingDesc ? " · " + esc(a.buildingDesc) : ""}${a.note ? " · " + esc(a.note) : ""}</p>
+        ${custMap}
+        <p style="display:flex;justify-content:space-between;font-weight:700"><span>هتحصّل من العميل</span><span>${ar(m.total)} جنيه · ${esc(o.payment || "كاش")}</span></p>
+        ${o.status === "accepted" ? `<button class="btn" data-act="kPick" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>استلمت من المحل</button>` :
+          o.status === "delivering" ? `<button class="btn" style="background:var(--green)" data-act="kDeliver" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>سلّمت للعميل وحصّلت</button>` : `<div class="ok">اتسلّم</div>`}` :
+      `<p class="mute" style="font-size:13px">مش هتدفع حاجة مقدم. هتحصّل ${ar(m.total)} جنيه من العميل وترجّع للمحل ${ar(m.toShop)} جنيه</p>
+        <div class="row"><button class="btn" data-act="kAccept" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>هوصّله</button>${mode === "request" ? `<button class="btn ghost" data-act="kDecline" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>مش هقدر</button>` : ""}</div>`}
+    </div>`;
+  }
+  function vCourierHome(k) {
+    watchCourierOrders();
+    const requests = S.kOrders.filter((o) => o.courierRequestId === S.kid && !o.courierId);
+    const open = k.ownerShopId ? [] : S.kOrders.filter((o) => o.courierOpen && !o.courierId && courierNearShop(k, shopById(o.acceptedShopId)));
+    const mine = S.kMine.filter((o) => o.status === "accepted" || o.status === "delivering");
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const doneToday = S.kMine.filter((o) => o.status === "delivered" && (o.deliveredAt || 0) >= today.getTime());
+    const earned = doneToday.reduce((x, o) => x + (o.acceptedDelivery || 0), 0);
+    return header(`<span class="pill">مندوب</span><button class="link" data-act="logout">خروج</button><button class="link" data-act="switchRole">غيّر الدور</button>`) + `<main>
+      ${S.flash ? `<div class="ok">${esc(S.flash)}</div>` : ""}
+      ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:1"><h1>${esc(k.name)} ${ratingBadge(k.id)}</h1><p class="mute">${k.ownerShopId ? "مندوب تابع لـ " + esc(k.ownerShopName) : "مندوب حر · " + esc(k.area || "")} · ${esc(k.vehicle || "")}</p></div>
+          <button class="chip ${k.online ? "on" : ""}" style="${k.online ? "background:var(--green);border-color:var(--green)" : ""}" data-act="kOnline">${k.online ? "متاح" : "مش متاح"}</button>
+        </div>
+        <div class="row">
+          <div class="card" style="padding:12px"><span class="mute">وصّلت النهارده</span><b style="font-family:Cairo;font-size:24px">${ar(doneToday.length)} أوردر</b></div>
+          <div class="card" style="padding:12px"><span class="mute">كسبت النهارده</span><b style="font-family:Cairo;font-size:24px">${ar(earned)} جنيه</b></div>
+        </div>
+        ${k.online ? "" : `<div class="note">انت مش متاح، فالمحلات مش شايفاك. دوس "مش متاح" علشان تبقى متاح</div>`}
+      </div>
+      ${mine.length ? `<h2>بتوصّله دلوقتي</h2>${mine.map((o) => courierJobCard(o, "mine")).join("")}` : ""}
+      ${requests.length ? `<h2>محل طالبك بالاسم</h2>${requests.map((o) => courierJobCard(o, "request")).join("")}` : ""}
+      ${k.online && !k.ownerShopId ? `<h2>أوردرات جاهزة حواليك</h2>${open.length ? open.map((o) => courierJobCard(o, "open")).join("") : `<div class="note">مفيش أوردرات جاهزة دلوقتي في دايرة ١ كيلو حواليك</div>`}` : ""}
+      ${!mine.length && !requests.length && k.ownerShopId && k.online ? `<div class="note">لما المحل يبعتلك أوردر هيظهر هنا</div>` : ""}
+    </main>`;
+  }
+
+  // ----- shop side: my couriers + assignment -----
+  function vMyCouriers(shop) {
+    const mine = S.couriers.filter((k) => k.ownerShopId === shop.id);
+    const free = onlineCouriersFor(shop).filter((k) => !k.ownerShopId);
+    return header(`<button class="link" data-act="view" data-v="">رجوع</button>`) + `<main>
+      ${S.flash ? `<div class="ok">${esc(S.flash)}</div>` : ""}
+      <h1>مندوبين ${esc(shop.name)}</h1>
+      ${mine.length ? mine.map((k) => `<div class="item" style="cursor:default"><span class="t"><b>${esc(k.name)}</b><span class="mute"><span dir="ltr">${esc(k.phone)}</span> · ${esc(k.vehicle)}</span></span><span class="tag" style="${k.online ? "background:var(--green-l);color:#14532D" : ""}">${k.online ? "متاح" : "مش متاح"}</span></div>`).join("") : `<div class="note">لسه مضفتش مندوبين تابعين للمحل</div>`}
+      <form class="card" id="f" novalidate>
+        <h2>ضيف مندوب تابع للمحل</h2>
+        ${courierFormFields(true)}
+        ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
+        <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>ضيفه</button>
+      </form>
+      <h2>مندوبين أحرار متاحين حواليك دلوقتي</h2>
+      ${free.length ? free.map((k) => `<div class="item" style="cursor:default"><span class="t"><b>${esc(k.name)}</b><span class="mute">${esc(k.vehicle)}${k.dist != null ? " · " + fmtDist(k.dist) : ""}</span></span><span class="tag" style="background:var(--green-l);color:#14532D">متاح</span></div>`).join("") : `<div class="note">مفيش مندوبين أحرار متاحين في دايرة ١ كيلو دلوقتي</div>`}
+    </main>`;
+  }
+  function courierAssignBlock(o) {
+    const shop = S.shops.find((s) => s.id === S.sid) || {};
+    if (o.courierId) {
+      return `<div class="item" style="cursor:default;border-color:var(--green)"><span class="t"><b>المندوب: ${esc(o.courierName)}</b><span class="mute"><span dir="ltr">${esc(o.courierPhone)}</span> · ${esc(o.courierVehicle || "")}${o.courierPay === "own" ? "" : " · هيرجّعلك " + ar(moneyLines(o).toShop) + " جنيه بعد التوصيل"}</span></span></div>
+        <p class="mute" style="font-size:13px">المندوب هو اللي بيدوس "استلمت" و"سلّمت" من موبايله</p>`;
+    }
+    if (o.courierRequestId) return `<div class="note">مستني رد ${esc(o.courierRequestName)}</div><button class="btn ghost small" data-act="cancelCourier" data-v="${esc(o.id)}">إلغي الطلب من المندوب</button>`;
+    if (o.courierOpen) return `<div class="note">الأوردر ظاهر لكل المندوبين الأحرار المتاحين في دايرة ١ كيلو، ومستني حد يقبل</div><button class="btn ghost small" data-act="cancelCourier" data-v="${esc(o.id)}">إلغي</button>`;
+    const avail = onlineCouriersFor(shop);
+    const hasFree = avail.some((k) => !k.ownerShopId);
+    return `<h3>مين هيوصّله؟</h3>
+      ${avail.length ? avail.map((k) => `<div class="item" style="cursor:default"><span class="t"><b>${esc(k.name)}</b><span class="mute">${k.ownerShopId ? "تابع لمحلك" : "مندوب حر"}${ratingText(k.id)}${k.dist != null ? " · " + fmtDist(k.dist) : ""} · ${esc(k.vehicle || "")}</span></span><button class="btn small" data-act="reqCourier" data-v="${esc(o.id)}|${esc(k.id)}" ${S.busy ? "disabled" : ""}>ابعتله</button></div>`).join("") : `<div class="note">مفيش مندوبين متاحين دلوقتي. المندوبين اللي "مش متاح" مش بيظهروا هنا</div>`}
+      ${hasFree ? `<p class="mute" style="font-size:13px">المندوب الحر مش بيدفع حاجة: بيحصّل من العميل ويرجّعلك ${ar(moneyLines(o).toShop)} جنيه، وبياخد التوصيل</p>
+        <button class="btn ghost small" data-act="reqAny" data-v="${esc(o.id)}" ${S.busy ? "disabled" : ""}>اطلب أي مندوب حر قريب</button>` : ""}
+      <p class="mute" style="font-size:13px">أو ولد المحل يوصّله من غير تطبيق:</p>`;
+  }
+
+  // ---------- render ----------
+  function render() {
+    const wide = S.role === "shop" || S.role === "admin";
+    app.className = "app" + (wide ? " wide" : "");
+    let html;
+    if (S.dbState === "loading") html = vLoading();
+    else if (S.dbState === "none") html = vNoDb();
+    else if (!S.role) html = vRole();
+    else if (S.role === "admin") html = S.isOwner ? vAdmin() : vRole();
+    else if (S.view === "complaint" && (S.role === "customer" || S.role === "shop")) html = vComplaint();
+    else if (S.role === "customer") {
+      if (!S.cid) html = S.view === "signup" ? vCustomerSignup() : vLogin();
+      else if (!S.customerLoaded) html = vLoading();
+      else if (!S.customer) { if (S.pendingCid === S.cid) html = vLoading(); else { store.set("ab_cid", null); S.cid = null; html = vLogin(); } }
+      else if (S.customer.blocked) html = vBlocked();
+      else if (S.view === "addresses") html = vAddresses();
+      else if (S.view === "newAddress") html = vNewAddress();
+      else if (S.view === "editAddress") html = vEditAddress();
+      else if (S.view === "newOrder") html = vNewOrder();
+      else if (S.view === "order") html = vOrder();
+      else if (S.view === "offer") html = vOffer();
+      else if (S.view === "myOrders") html = vMyOrders();
+      else html = vCustomerHome();
+    } else if (S.role === "courier") {
+      const k = S.kid ? courierById(S.kid) : null;
+      if (S.view === "newCourier") html = vNewCourier();
+      else if (!S.kid) html = vLogin();
+      else if (!S.couriersLoaded || !S.shopsLoaded) html = vLoading();
+      else if (!k) html = S.pendingKid === S.kid ? vLoading() : vLogin();
+      else if (k.blocked) html = vBlocked();
+      else html = vCourierHome(k);
+    } else {
+      const shop = S.shops.find((s) => s.id === S.sid);
+      if (S.view === "newShop") html = vNewShop();
+      else if (S.view === "pickMine") html = vPickMine();
+      else if (!S.sid) html = vLogin();
+      else if (!S.shopsLoaded) html = vLoading();
+      else if (!shop) html = S.pendingSid === S.sid ? vLoading() : vLogin();
+      else if (shop.blocked) html = vBlocked();
+      else if (S.view === "editShop") html = vEditShop(shop);
+      else if (S.view === "myCouriers") html = vMyCouriers(shop);
+      else { watchShopOrders(shop.id); html = vShopHome(shop); }
+    }
+    // keep typed values across re-render
+    const keep = {};
+    app.querySelectorAll("input,textarea").forEach((el) => { if (el.id) keep[el.id] = el.value; });
+    const act = document.activeElement, focusId = act && act.id, caret = act && typeof act.selectionStart === "number" ? act.selectionStart : null;
+    app.innerHTML = html + (S.showTerms ? termsOverlay() : "");
+    Object.keys(keep).forEach((id) => { const el = document.getElementById(id); if (el && !el.value) el.value = keep[id]; });
+    app.querySelectorAll('[id^="total_"]').forEach((el) => updateTotal(el.id.slice(6)));
+    if (focusId) { const el = document.getElementById(focusId); if (el && el.focus) { el.focus(); if (caret != null && el.setSelectionRange) { try { el.setSelectionRange(caret, caret); } catch (e) {} } } }
+  }
+
+  // ---------- events ----------
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const act = b.dataset.act, v = b.dataset.v;
+    if (act === "role") chooseRole(v);
+    else if (act === "switchRole") switchRole();
+    else if (act === "view" && v === "pick") logout();
+    else if (act === "logout") logout();
+    else if (act === "showTerms") set({ showTerms: true });
+    else if (act === "hideTerms") set({ showTerms: false });
+    else if (act === "view") set({ view: v || null, error: "", flash: "", form: {} });
+    else if (act === "label") set({ form: Object.assign({}, S.form, { label: v }) });
+    else if (act === "category") set({ form: Object.assign({}, S.form, { category: v }) });
+    else if (act === "pickAddress") pickAddress(Number(v));
+    else if (act === "editAddress") { const a = (S.customer.addresses || [])[Number(v)] || {}; set({ view: "editAddress", editIndex: Number(v), form: { label: a.label }, error: "" }); }
+    else if (act === "logoutCustomer") logoutCustomer();
+    else if (act === "selectShop") selectShop(v);
+    else if (act === "toggleOpen") toggleOpen();
+    else if (act === "startOrder") startOrder(v);
+    else if (act === "orderCat") set({ form: Object.assign({}, S.form, { category: v, shopId: null }), error: "" });
+    else if (act === "target") set({ form: Object.assign({}, S.form, { target: v }), error: "" });
+    else if (act === "pickShop") set({ form: Object.assign({}, S.form, { shopId: v }), error: "" });
+    else if (act === "openOrder") openOrder(v);
+    else if (act === "cancelOrder") cancelOrder();
+    else if (act === "shopOrder") set({ shopOrderId: v, error: "", flash: "" });
+    else if (act === "decline") declineOrder(v);
+    else if (act === "miss") { const [oid, i] = v.split("|"); const m = Object.assign({}, S.miss[oid] || {}); m[i] = !m[i]; S.miss = Object.assign({}, S.miss, { [oid]: m }); render(); updateTotal(oid); }
+    else if (act === "sendPrice") sendPrice(v);
+    else if (act === "pickCourier") { store.set("ab_kid", v); watchedKid = null; set({ kid: v, view: null, flash: "", error: "" }); }
+    else if (act === "kSwitch") { store.set("ab_kid", null); watchedKid = null; set({ kid: null, view: null, flash: "", error: "" }); }
+    else if (act === "vehicle") set({ form: Object.assign({}, S.form, { vehicle: v }) });
+    else if (act === "kOnline") toggleOnline();
+    else if (act === "kAccept") courierAccept(v);
+    else if (act === "kDecline") courierDecline(v);
+    else if (act === "kPick") setDelivery(v, "delivering");
+    else if (act === "kDeliver") setDelivery(v, "delivered");
+    else if (act === "reqCourier") { const [oid, kid] = v.split("|"); requestCourier(oid, kid); }
+    else if (act === "reqAny") requestAnyCourier(v);
+    else if (act === "cancelCourier") cancelCourierRequest(v);
+    else if (act === "cpay") set({ courierPay: v });
+    else if (act === "star") { const [key, n] = v.split("|"); S.stars = Object.assign({}, S.stars, { [key]: Number(n) }); render(); }
+    else if (act === "rateCustomer") rateCustomer(v);
+    else if (act === "rateShop") rateShop(v);
+    else if (act === "complain") set({ complaintOrder: v, complaintBack: S.view, view: "complaint", form: {}, error: "", flash: "" });
+    else if (act === "closeComplaint") set({ view: S.complaintBack, form: {}, error: "" });
+    else if (act === "reason") set({ form: Object.assign({}, S.form, { reason: v }), error: "" });
+    else if (act === "topAmt") set({ form: Object.assign({}, S.form, { topAmt: Number(v), topOpen: true }) });
+    else if (act === "topMethod") set({ form: Object.assign({}, S.form, { topMethod: v, topOpen: true }) });
+    else if (act === "topupReq") requestTopup();
+    else if (act === "adminTab") set({ adminTab: v, flash: "", error: "" });
+    else if (act === "adminBlock") { const [c2, id] = v.split("|"); adminBlock(c2, id); }
+    else if (act === "topOk") confirmTopup(v, true);
+    else if (act === "topNo") confirmTopup(v, false);
+    else if (act === "resolve") resolveComplaint(v);
+    else if (act === "shopTab") set({ shopTab: v, shopOrderId: null, error: "" });
+    else if (act === "topup") topup(Number(v));
+    else if (act === "deliver") { const [oid, st] = v.split("|"); setDelivery(oid, st); }
+    else if (act === "openOffer") set({ view: "offer", offerId: v, error: "" });
+    else if (act === "payment") set({ payment: v });
+    else if (act === "acceptOffer") acceptOffer(v);
+  });
+  app.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (S.view === "complaint") submitComplaint(f);
+    else if (!S.view && ((S.role === "customer" && !S.cid) || (S.role === "shop" && !S.sid) || (S.role === "courier" && !S.kid))) submitLogin(f);
+    else if (S.role === "customer" && !S.cid && S.view === "signup") submitCustomer(f);
+    else if (S.role === "customer" && S.view === "newAddress") submitAddress(f);
+    else if (S.role === "customer" && S.view === "editAddress") submitEditAddress(f);
+    else if (S.role === "shop" && S.view === "newShop") submitShop(f);
+    else if (S.role === "shop" && S.view === "editShop") submitEditShop(f);
+    else if (S.role === "shop" && S.view === "myCouriers") submitCourier(f, S.shops.find((x) => x.id === S.sid));
+    else if (S.role === "courier" && S.view === "newCourier") submitCourier(f, null);
+    else if (S.role === "customer" && S.view === "newOrder") submitOrder(f);
+  });
+
+  app.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.classList && el.classList.contains("price-in")) updateTotal(el.dataset.oid);
+  });
+
+  // ---------- live countdowns ----------
+  setInterval(() => {
+    let expired = false;
+    app.querySelectorAll("[data-until]").forEach((el) => {
+      const left = Number(el.dataset.until) - Date.now();
+      el.textContent = fmtLeft(left);
+      if (left <= 0) expired = true;
+    });
+    if (expired) render();
+    const n = S.role === "shop" ? S.shopOrders.filter((o) => isLive(o) && !S.shopResponses[o.id]).length : 0;
+    document.title = (n ? "(" + toArabicDigits(n) + ") " : "") + "ابعتلي · النسخة التجريبية";
+  }, 1000);
+
+  // ---------- boot ----------
+  render();
+  const started = Date.now();
+  (function connect() {
+    if (window.claude && typeof window.claude.use === "function") {
+      window.claude.use("db").then((db) => {
+        if (!db) return set({ dbState: "none" });
+        S.db = db; S.dbState = "ready";
+        window.claude.use("user").then((u) => { if (u && u.isOwner) Promise.resolve(u.isOwner()).then((v) => { S.isOwner = !!v; render(); }).catch(() => {}); }).catch(() => {});
+        if (S.role === "customer") watchCustomer();
+        watchShops();
+        render();
+      }).catch(() => set({ dbState: "none" }));
+    } else if (Date.now() - started < 10000) {
+      setTimeout(connect, 200);
+    } else {
+      set({ dbState: "none" });
+    }
+  })();
+})();
+</script>
+</body>
+</html>
