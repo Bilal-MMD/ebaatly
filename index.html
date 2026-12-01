@@ -456,8 +456,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
         <div class="field"><label for="ebuilding">رقم العقار</label><input id="ebuilding" name="building" value="${esc(shop.building || "")}"></div>
       </div>
       <div class="field"><label for="elandmark">جنب إيه؟</label><input id="elandmark" name="landmark" value="${esc(shop.landmark || "")}"></div>
-      <div class="field"><label for="emap">مكان المحل على الخريطة: الرقمين من خرائط جوجل</label><input id="emap" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357" value="${esc(shop.mapLink || "")}">
-        <span class="mute" style="font-size:12px">اضغط ضغطة طويلة على المحل في خرائط جوجل وانسخ الرقمين. المحل هيستقبل الأوردرات اللي في دايرة ١ كيلو حواليه بس.</span></div>
+      <div class="field"><label for="emap">مكان المحل على الخريطة</label><input id="emap" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357" value="${esc(shop.mapLink || "")}">
+        <span class="mute" style="font-size:12px">وانت واقف في المحل دوس «حدد مكاني دلوقتي»، أو اختار مكانه على الخريطة. المحل هيستقبل الأوردرات اللي في دايرة ١ كيلو حواليه بس.</span></div>
       ${S.error ? `<p class="err">${esc(S.error)}</p>` : ""}
       <button class="btn" type="submit" ${S.busy ? "disabled" : ""}>احفظ</button>
     </form></main>`;
@@ -559,8 +559,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
       <div class="field"><label for="landmark">جنب إيه؟ علامة مميزة تساعد الطيار</label><input id="landmark" name="landmark" placeholder="مثلاً: قصاد مسجد النور، جنب صيدلية العزبي" value="${esc(a.landmark)}"></div>
       <div class="field"><label for="buildingDesc">وصف العمارة، لو فيه</label><textarea id="buildingDesc" name="buildingDesc" rows="2" placeholder="مثلاً: عمارة بيضا بلكونات بني، بابها حديد أخضر، تحتها محل موبايلات">${esc(a.buildingDesc)}</textarea></div>
       <div class="field"><label for="note">ملاحظة للطيار، لو حابب</label><input id="note" name="note" placeholder="مثلاً: رن الجرس مرتين، أو الأسانسير عطلان" value="${esc(a.note)}"></div>
-      <div class="field"><label for="mapLink">مكانك على الخريطة: الرقمين من خرائط جوجل</label><input id="mapLink" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357" value="${esc(a.mapLink)}">
-        <span class="mute" style="font-size:12px">افتح خرائط جوجل، واضغط ضغطة طويلة على باب العمارة، هيظهر فوق رقمين زي 30.0444, 31.2357. انسخهم وحطهم هنا. دول اللي بيحددوا المحلات اللي في دايرة ١ كيلو حواليك. ولو ماحطيتهمش، هنبعت للمحلات اللي في نفس المنطقة. في التطبيق الحقيقي ده هيبقى دبوس على الخريطة.</span></div>`;
+      <div class="field"><label for="mapLink">مكانك على الخريطة</label><input id="mapLink" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357" value="${esc(a.mapLink)}">
+        <span class="mute" style="font-size:12px">وانت في البيت دوس «حدد مكاني دلوقتي»، أو اختار مكان العمارة على الخريطة. ده اللي بيحدد المحلات اللي في دايرة ١ كيلو حواليك.</span></div>`;
   }
 
   const roleSwitch = `<button class="link" data-act="switchRole">غيّر الدور</button>`;
@@ -857,8 +857,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
         <div class="field"><label for="sbuilding">رقم العقار</label><input id="sbuilding" name="building"></div>
       </div>
       <div class="field"><label for="slandmark">جنب إيه؟</label><input id="slandmark" name="landmark"></div>
-      <div class="field"><label for="smapLink">مكان المحل على الخريطة: الرقمين من خرائط جوجل</label><input id="smapLink" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357">
-        <span class="mute" style="font-size:12px">اضغط ضغطة طويلة على المحل في خرائط جوجل وانسخ الرقمين. المحل هيستقبل الأوردرات اللي في دايرة ١ كيلو حواليه بس.</span></div>
+      <div class="field"><label for="smapLink">مكان المحل على الخريطة</label><input id="smapLink" name="mapLink" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357">
+        <span class="mute" style="font-size:12px">وانت واقف في المحل دوس «حدد مكاني دلوقتي»، أو اختار مكانه على الخريطة. المحل هيستقبل الأوردرات اللي في دايرة ١ كيلو حواليه بس.</span></div>
       ${passField("spw")}
       ${termsField()}
       <div class="note">كل محل جديد بياخد ${ar(GIFT_CREDIT)} جنيه رصيد هدية، يعني ${ar(GIFT_CREDIT / 4)} أوردر ببلاش</div>
@@ -1415,7 +1415,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
       ${passField(forShop ? "kpw_s" : "kpw")}
       <div class="field"><label>بيوصّل بإيه؟</label><div class="chips">${VEHICLES.map((x) => `<button type="button" class="chip ${x === v ? "on" : ""}" data-act="vehicle" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>
       ${forShop ? "" : `<div class="field"><label for="karea">المنطقة اللي هتشتغل فيها</label><input id="karea" name="karea" placeholder="مثلاً: الدقي"></div>
-      <div class="field"><label for="kmap">مكانك على الخريطة: الرقمين من خرائط جوجل</label><input id="kmap" name="kmap" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357">
+      <div class="field"><label for="kmap">مكانك على الخريطة</label><input id="kmap" name="kmap" dir="ltr" style="text-align:right" placeholder="30.0444, 31.2357">
         <span class="mute" style="font-size:12px">هتوصلك أوردرات المحلات اللي في دايرة ١ كيلو حواليك</span></div>
       ${termsField()}`}`;
   }
@@ -1689,6 +1689,73 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offs
       set({ dbState: "none" });
     }
   })();
+})();
+</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+.mp-row{display:flex;gap:8px;margin-top:8px}
+.mp-btn{flex:1;padding:12px 10px;border-radius:12px;border:1.5px solid #C2410C;background:#FFF7F0;color:#C2410C;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.mp-btn.fill{background:#C2410C;color:#fff}
+.mp-ok{color:#15803D;font-size:13px;margin-top:6px;font-weight:600}
+#mpModal{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column}
+#mpModal .mp-top{padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+#mpModal .mp-top button{border:0;background:none;font-size:26px;cursor:pointer;color:#555}
+#mpMap{flex:1}
+#mpModal .mp-hint{padding:10px 16px;font-size:14px;color:#555;background:#FFF7F0}
+#mpModal .mp-bottom{padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:1px solid #eee}
+</style>
+<script>
+(function () {
+  const FIELDS = "input[name=mapLink], input#kmap";
+  const fmt = (lat, lng) => lat.toFixed(6) + ", " + lng.toFixed(6);
+  const parse = (v) => { const m = String(v || "").match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/); return m ? [parseFloat(m[1]), parseFloat(m[2])] : null; };
+  function setVal(input, lat, lng) {
+    input.value = fmt(lat, lng);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    let ok = input.parentNode.querySelector(".mp-ok");
+    if (!ok) { ok = document.createElement("div"); ok.className = "mp-ok"; input.parentNode.querySelector(".mp-row").after(ok); }
+    ok.textContent = "✓ اتحدد المكان";
+  }
+  function gps(cb, fail) {
+    if (!navigator.geolocation) return fail("الموبايل ده مش بيدعم تحديد المكان");
+    navigator.geolocation.getCurrentPosition(
+      (p) => cb(p.coords.latitude, p.coords.longitude),
+      (e) => fail(e.code === 1 ? "لازم تسمح للمتصفح يعرف مكانك. افتح إعدادات الموقع في المتصفح واسمح بالـLocation" : "مش قادر أحدد مكانك دلوقتي، جرّب الخريطة"),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  }
+  function openMap(input) {
+    const start = parse(input.value);
+    const m = document.createElement("div"); m.id = "mpModal";
+    m.innerHTML = '<div class="mp-top"><span>حدد المكان على الخريطة</span><button type="button" data-x>×</button></div><div class="mp-hint">حرّك الخريطة أو اسحب الدبوس لحد باب العمارة بالظبط</div><div id="mpMap"></div><div class="mp-bottom"><button type="button" class="mp-btn" data-g>📍 مكاني دلوقتي</button><button type="button" class="mp-btn fill" data-ok>تمام، ده المكان</button></div>';
+    document.body.appendChild(m); document.body.style.overflow = "hidden";
+    const map = L.map("mpMap", { zoomControl: true }).setView(start || [30.0444, 31.2357], start ? 18 : 12);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    const pin = L.marker(map.getCenter(), { draggable: true }).addTo(map);
+    map.on("move", () => pin.setLatLng(map.getCenter()));
+    pin.on("dragend", () => map.panTo(pin.getLatLng()));
+    map.on("click", (e) => map.panTo(e.latlng));
+    const close = () => { map.remove(); m.remove(); document.body.style.overflow = ""; };
+    const goGps = () => gps((a, b) => map.setView([a, b], 18), () => {});
+    if (!start) goGps();
+    m.querySelector("[data-x]").onclick = close;
+    m.querySelector("[data-g]").onclick = goGps;
+    m.querySelector("[data-ok]").onclick = () => { const c = pin.getLatLng(); setVal(input, c.lat, c.lng); close(); };
+  }
+  function enhance() {
+    document.querySelectorAll(FIELDS).forEach((input) => {
+      if (input.dataset.mp) return; input.dataset.mp = "1";
+      const row = document.createElement("div"); row.className = "mp-row";
+      row.innerHTML = '<button type="button" class="mp-btn fill">📍 حدد مكاني دلوقتي</button><button type="button" class="mp-btn">🗺️ اختار على الخريطة</button>';
+      input.after(row);
+      const [b1, b2] = row.children;
+      b1.onclick = (e) => { e.preventDefault(); e.stopPropagation(); const t = b1.textContent; b1.textContent = "بحدد مكانك..."; gps((a, b) => { setVal(input, a, b); b1.textContent = t; }, (msg) => { b1.textContent = t; alert(msg); }); };
+      b2.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openMap(input); };
+    });
+  }
+  new MutationObserver(enhance).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", enhance); enhance();
 })();
 </script>
 </body>
